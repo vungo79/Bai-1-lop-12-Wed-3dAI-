@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Bài 1: Quyền kiểm soát và trách nhiệm của con người trong vòng đời AI — Lớp 12</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Semantic additions */
+      --positive: #248a3d;
+      --positive-container: #e8f6ec;
+      --on-positive-container: #145a25;
+      --warning: #b25000;
+      --warning-container: #fff2e5;
+      --on-warning-container: #7a3400;
+      --error-container: #fde8ea;
+      --on-error-container: #9e0010;
+      --focus: #006bd6;
+
+      /* 3D Viewport tokens */
+      --stage-surface: #14171f;
+      --stage-on-surface: #fbfbfd;
+      --stage-muted: #a1a1a6;
+      --stage-hud-bg: rgb(20 23 31 / 0.84);
+      --stage-pill-bg: rgb(251 251 253 / 0.14);
+      --stage-pill-bg-hover: rgb(251 251 253 / 0.24);
+      --stage-border: rgb(251 251 253 / 0.12);
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.035em;
+      --subhead-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring-shadow: 0 0 0 3px rgb(0 107 214 / 0.28);
+      --chevron: " \203A";
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.3rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Tonal section bands */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+
+    /* Centered headline stack (Showroom treatment #1) */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .hero-header .headline-stack {
+      padding-block: var(--space-2xl) var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.07;
+      margin: 0 auto;
+      max-width: 22ch;
+      color: var(--on-surface);
+    }
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--subhead-tracking);
+      line-height: 1.1;
+      margin: 0 auto;
+      max-width: 28ch;
+      color: var(--on-surface);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-md) auto 0;
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.5;
+    }
+    .teacher-meta {
+      margin-top: var(--space-md);
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .meta-chip {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .meta-chip.accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Pill actions + chevron links (Showroom treatment #3) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+    }
+    .link-more:hover {
+      text-decoration: underline;
+    }
+    .link-more::after {
+      content: var(--chevron);
+      margin-left: 0.25rem;
+    }
+
+    /* Borderless rounded tiles (Showroom treatment #2) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .tile.clickable:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .tile.figure .label {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Adaptive Grids */
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* 3D Studio Layout */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .mode-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .stage-tile {
+      position: relative;
+      background: var(--stage-surface);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+    }
+    #three-canvas-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 440px;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    #three-canvas-wrap:active {
+      cursor: grabbing;
+    }
+    .stage-hud-top {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .stage-badge {
+      pointer-events: auto;
+      background: var(--stage-hud-bg);
+      color: var(--stage-on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 1px solid var(--stage-border);
+      backdrop-filter: blur(8px);
+    }
+    .stage-controls {
+      pointer-events: auto;
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .stage-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--stage-border);
+      background: var(--stage-pill-bg);
+      color: var(--stage-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--stage-pill-bg-hover);
+    }
+    .stage-hud-bottom {
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .stage-hint {
+      background: var(--stage-hud-bg);
+      color: var(--stage-muted);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      border: 1px solid var(--stage-border);
+    }
+    .stage-fallback-note {
+      display: none;
+      padding: var(--space-lg);
+      color: var(--stage-on-surface);
+      text-align: center;
+      margin: auto;
+    }
+
+    /* Inspection Detail Panel */
+    .inspector-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip.warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .chip.danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .chip.success {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: var(--subhead-tracking);
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .inspector-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: 0.96875rem;
+    }
+    .kv-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+    }
+    .kv-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .kv-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .kv-value {
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      align-items: center;
+    }
+    .scenario-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .seg-control {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn.active {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    /* Node Selector Strip */
+    .node-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .node-card-btn {
+      text-align: left;
+      min-height: 56px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .node-card-btn:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-1px);
+    }
+    .node-card-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .node-card-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .node-card-btn.active .node-card-num {
+      color: var(--on-primary-container);
+    }
+    .node-card-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-ok { background: var(--positive); }
+    .dot-warn { background: var(--warning); }
+    .dot-gap { background: var(--error); }
+    .dot-blue { background: var(--primary); }
+
+    /* Lesson Timeline & Legal Comparison */
+    .timeline-tile h3, .legal-tile h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: var(--subhead-tracking);
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .activity-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .activity-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+    .activity-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .activity-time {
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .activity-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .activity-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    details.disclosure {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    details.disclosure summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--subhead-tracking);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.disclosure summary::-webkit-details-marker { display: none; }
+    .disclosure-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Quiz Studio (Mobile-First) */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .quiz-controls-tile {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .student-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .field-input:focus-visible {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+      outline: none;
+    }
+
+    .quiz-progress-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--tertiary);
+      color: var(--background);
+    }
+
+    /* 20-question Navigator Grid */
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-nav-btn {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--rounded-md);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-nav-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .q-nav-btn.answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-nav-btn.correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .q-nav-btn.incorrect {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Quiz Question Card */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.9375rem;
+    }
+    .q-stem {
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt-btn.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .opt-btn.is-correct .opt-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .opt-btn.is-wrong .opt-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .explanation-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      display: none;
+    }
+    .explanation-box.visible {
+      display: block;
+    }
+    .explanation-box.correct-box {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .explanation-box.wrong-box {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Result Summary Card */
+    .result-banner {
+      display: none;
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      gap: var(--space-md);
+    }
+    .result-banner.visible {
+      display: grid;
+    }
+    .score-hero {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--primary);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .stat-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .stat-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .inline-msg {
+      min-height: 1.25rem;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      padding-block: var(--space-xl);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+    .footer-inner {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 65ch;
+      margin: 0 auto;
+    }
+
+    /* Container Query adaptation for inner tiles */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .options-grid.tf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-tile, #three-canvas-wrap {
+        min-height: 360px;
+      }
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: var(--space-md);
+      }
+      .band {
+        padding-block: var(--space-xl);
+      }
+      .stage-tile, #three-canvas-wrap {
+        min-height: 330px;
+      }
+      .activity-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .activity-time {
+        justify-self: start;
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Section 1: Hero & Key Figures -->
+  <header class="hero-header band">
+    <div class="container">
+      <div class="headline-stack">
+        <span class="eyebrow">Tin học / Giáo dục AI Lớp 12 · Thời lượng 02 tiết</span>
+        <h1>Quyền kiểm soát và trách nhiệm của con người trong vòng đời AI</h1>
+        <p class="lede">Trang học tập tương tác 3D giúp học sinh làm chủ 8 giai đoạn vòng đời hệ thống AI, 5 vai trò theo Luật Trí tuệ nhân tạo 2025, quy trình 5 bước ra quyết định và 3 thành phần của trách nhiệm giải trình.</p>
+        <div class="teacher-meta">
+          <span class="meta-chip accent">Trường THPT Mộ Đức</span>
+          <span class="meta-chip">Giáo viên: Nguyễn Thị Hồng Hoa</span>
+          <span class="meta-chip">YCCĐ: 12.A1.1 · 12.A1.2 · 12.A1.3</span>
+        </div>
+        <div class="action-row">
+          <a href="#studio-3d" class="btn-primary">Khám phá mô hình 3D</a>
+          <a href="#quiz-studio" class="link-more">Làm 20 câu trắc nghiệm</a>
+        </div>
+      </div>
+
+      <div class="card-grid-4">
+        <div class="tile figure">
+          <div class="label">Khung phân tích chuẩn</div>
+          <div class="value">8</div>
+          <div class="caption">Giai đoạn vòng đời từ xác định vấn đề đến kết thúc sử dụng</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Luật Trí tuệ nhân tạo 2025</div>
+          <div class="value">5</div>
+          <div class="caption">Vai trò con người gắn với sử dụng, vận hành và tuỳ chỉnh</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Quy trình lớp học</div>
+          <div class="value">5</div>
+          <div class="caption">Bước ra quyết định phân định AI gợi ý và AI tự quyết định</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Chuẩn giải trình</div>
+          <div class="value">3</div>
+          <div class="caption">Thành phần: giải thích, cung cấp thông tin, chịu trách nhiệm</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 2: Interactive 3D Learning Studio -->
+    <section id="studio-3d" class="band alt" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Tiến trình dạy học 3D sinh động</span>
+          <h2 id="studio-heading">Bốn trụ cột kiểm soát con người trong không gian 3D</h2>
+          <p class="lede">Chọn một trong bốn mô hình để quan sát cấu trúc không gian 3D, kéo ngang để xoay góc nhìn hoặc chạm trực tiếp vào từng khối để xem phân tích chi tiết.</p>
+        </div>
+
+        <div class="mode-switcher" role="tablist" aria-label="Chọn mô hình 3D">
+          <button type="button" class="mode-pill active" role="tab" aria-selected="true" id="tab-mode-0" onclick="switch3DMode(0)">01 · 8 Giai đoạn vòng đời</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" id="tab-mode-1" onclick="switch3DMode(1)">02 · 5 Vai trò Luật AI 2025</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" id="tab-mode-2" onclick="switch3DMode(2)">03 · 5 Bước ra quyết định</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" id="tab-mode-3" onclick="switch3DMode(3)">04 · 3 Thành phần giải trình</button>
+        </div>
+
+        <div class="studio-grid">
+          <!-- 3D WebGL Canvas Tile -->
+          <div class="stage-tile">
+            <div class="stage-hud-top">
+              <div class="stage-badge" id="stage-mode-badge">Mô hình 01 · Vòng đời 8 giai đoạn</div>
+              <div class="stage-controls">
+                <button type="button" class="stage-btn" onclick="nudgeRotation(-0.6)" aria-label="Xoay trái mô hình 3D">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="stage-btn" onclick="nudgeRotation(0.6)" aria-label="Xoay phải mô hình 3D">
+                  <i data-lucide="rotate-cw" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="stage-btn" onclick="toggleAutoSpin()" id="btn-autospin" aria-label="Bật hoặc tạm dừng tự xoay">
+                  <i data-lucide="pause" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="stage-btn" onclick="resetCameraView()" aria-label="Đặt lại góc nhìn 3D">
+                  <i data-lucide="compass" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="three-canvas-wrap" aria-label="Khung tương tác 3D">
+              <div id="stage-fallback" class="stage-fallback-note">
+                Trình duyệt chưa khởi tạo được WebGL. Học sinh vẫn có thể chọn từng nút bên dưới để xem đầy đủ nội dung kiến thức.
+              </div>
+            </div>
+
+            <div class="stage-hud-bottom">
+              <span class="stage-hint" id="stage-legend">Kéo ngang để xoay · Chạm khối 3D hoặc chọn thẻ bên dưới</span>
+              <span class="stage-hint" id="stage-focus-indicator">Đang xem: 1/8</span>
+            </div>
+          </div>
+
+          <!-- Detail Inspector Panel -->
+          <div class="tile inspector-tile">
+            <div>
+              <div class="inspector-header">
+                <span class="chip" id="inspector-badge">Giai đoạn 01</span>
+                <span class="chip" id="inspector-status">Có kiểm soát</span>
+              </div>
+              <h3 class="inspector-title" id="inspector-title">Xác định vấn đề</h3>
+              <p class="inspector-desc" id="inspector-desc">Đang tải thông tin chi tiết...</p>
+            </div>
+
+            <dl class="kv-list" id="inspector-kv"></dl>
+
+            <div class="scenario-bar" id="scenario-bar">
+              <span class="scenario-label" id="scenario-label">Mô phỏng trạng thái:</span>
+              <div class="seg-control" id="scenario-buttons"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Interactive Node Cards -->
+        <div class="node-strip" id="node-strip" aria-label="Danh sách thành phần trong mô hình"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: 2-Period Lesson Plan & Lộ Trình Case Study -->
+    <section id="lesson-flow" class="band" aria-labelledby="lesson-heading">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Cấu trúc 02 tiết · 90 phút trên lớp</span>
+          <h2 id="lesson-heading">Tiến trình dạy học và hồ sơ ca mẫu "Lộ Trình"</h2>
+          <p class="lede">Tình huống giả định tại Trường THPT Sông Mây: hệ thống AI "Lộ Trình" dự đoán điểm thi tốt nghiệp để xếp lớp 12 vào ba nhóm ôn tập (Nâng cao, Vững, Củng cố), dẫn đến phản ánh của phụ huynh em Ngân.</p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="tile timeline-tile">
+            <h3>Tiết 1 · Vòng đời AI &amp; Quá trình ra quyết định (45 phút)</h3>
+            <div class="activity-list">
+              <div class="activity-row">
+                <span class="activity-time">6 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 1. Mở đầu: Mẹ Ngân sẽ hỏi gì?</p>
+                  <p class="activity-meta">Định hướng 12.A1.3 · Học sinh đọc tin nhắn sổ liên lạc giả định và đặt câu hỏi cần nhà trường trả lời.</p>
+                </div>
+              </div>
+              <div class="activity-row">
+                <span class="activity-time">22 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 2.1. Thám tử vòng đời "Lộ Trình"</p>
+                  <p class="activity-meta">Đạt 12.A1.1 · Lập bản đồ 8 giai đoạn, gắn 10 thẻ sự việc, phát hiện 4 lỗ hổng kiểm soát (K, H, L, Q), thẻ nhập nhằng N và thẻ bẫy E; ghi ô "Lỗ hổng em thấy".</p>
+                </div>
+              </div>
+              <div class="activity-row">
+                <span class="activity-time">17 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 2.2. AI gợi ý hay AI quyết định?</p>
+                  <p class="activity-meta">Đạt 12.A1.2 · Điền bảng 5 bước cho Thẻ A (Xếp nhóm ôn tập) và Thẻ D (Gỡ video), tranh biện 3 góc lập trường về việc cho AI tự quyết định.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile timeline-tile">
+            <h3>Tiết 2 · Trách nhiệm giải trình &amp; Đối chiếu quy định (45 phút)</h3>
+            <div class="activity-list">
+              <div class="activity-row">
+                <span class="activity-time">25 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 2.3. Giải trình không phải đổ lỗi</p>
+                  <p class="activity-meta">Đạt 12.A1.3 · Phân tích 3 thành phần giải trình; tổ kiểm tra độc lập dùng bảng 6 dòng rà soát thư trả lời, mở phong bì nhật kí và đối chiếu căn cứ TN1–TN3, QT1–QT3.</p>
+                </div>
+              </div>
+              <div class="activity-row">
+                <span class="activity-time">10 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 3. Luyện tập: Viết lại thư trả lời</p>
+                  <p class="activity-meta">Đạt 12.A1.3 · Viết thư trung thực với nhật kí theo thẻ điều kiện, chỉ rõ người chịu trách nhiệm, cách đề nghị xem xét lại và hạn trả lời.</p>
+                </div>
+              </div>
+              <div class="activity-row">
+                <span class="activity-time">10 phút</span>
+                <div>
+                  <p class="activity-title">HĐ 4. Vận dụng: Em kiểm tra một quyết định</p>
+                  <p class="activity-meta">Đạt 12.A1.3 · Học sinh tự kiểm tra một quyết định khác có AI tham gia trên Phiếu học tập 12.1.1 và đề xuất dòng thứ 7 cho bảng kiểm tra.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <details class="disclosure">
+          <summary>
+            <span>Bảng đối chiếu quy định trong nước, quốc tế &amp; Bảng kiểm tra giải trình 6 dòng</span>
+            <span class="chip">Nhấn để mở rộng</span>
+          </summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mã căn cứ</th>
+                    <th>Nguồn văn bản</th>
+                    <th>Nội dung trọng tâm &amp; tính chất áp dụng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>TN1 · TN2</strong></td>
+                    <td>Luật Trí tuệ nhân tạo số 134/2025/QH15 (Điều 4 khoản 2, 3)</td>
+                    <td>AI phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người; duy trì khả năng kiểm soát, can thiệp và thực hiện trách nhiệm giải trình. Đây là văn bản quy phạm pháp luật trong nước.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>TN3</strong></td>
+                    <td>Quyết định ban hành Danh mục hệ thống AI</td>
+                    <td>Sử dụng AI không chuyển giao hay loại trừ thẩm quyền, trách nhiệm của người có thẩm quyền; bảo đảm giám sát và can thiệp của con người.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>QT1 · QT2 · QT3</strong></td>
+                    <td>Khuyến nghị của UNESCO về đạo đức AI</td>
+                    <td>Luôn quy được trách nhiệm cho thể nhân hoặc pháp nhân ở mọi giai đoạn vòng đời; quyết định nhường quyền kiểm soát vẫn là của con người. Đây là khuyến nghị quốc tế, không ràng buộc pháp lí trực tiếp.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bảng 6 dòng</strong></td>
+                    <td>Tiêu chí kiểm tra thư giải trình (HĐ 2.3)</td>
+                    <td>(1) Người bị ảnh hưởng có được nêu rõ? (2) Có giải thích căn cứ? (3) Dữ liệu có trung thực với nhật kí? (4) Ai là chức danh chịu trách nhiệm? (5) Điểm kiểm soát ở đâu? (6) Có cách phản đối, xem xét lại và hạn trả lời?</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive 20-Question Quiz Studio -->
+    <section id="quiz-studio" class="band alt" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">Hệ thống kiểm tra đánh giá trực tuyến</span>
+          <h2 id="quiz-heading">20 câu hỏi trắc nghiệm tương tác trên điện thoại</h2>
+          <p class="lede">Hoàn thành 15 câu hỏi nhiều lựa chọn (A/B/C/D) và 5 câu hỏi Đúng/Sai. Hệ thống tự động chấm điểm thang 10, hiển thị đáp án và giải thích chi tiết ngay sau khi nộp bài.</p>
+        </div>
+
+        <div class="quiz-shell">
+          <!-- Controls & Student Meta -->
+          <div class="tile quiz-controls-tile">
+            <div class="student-row">
+              <div class="field-group">
+                <label for="student-name">Họ và tên học sinh</label>
+                <input id="student-name" type="text" class="field-input" placeholder="Ví dụ: Nguyễn Văn An" oninput="saveStudentInfo()">
+              </div>
+              <div class="field-group">
+                <label for="student-class">Lớp</label>
+                <input id="student-class" type="text" class="field-input" placeholder="Ví dụ: 12A1" oninput="saveStudentInfo()">
+              </div>
+              <div class="field-group">
+                <label>Chế độ làm bài</label>
+                <div class="seg-control" style="width: 100%; justify-content: space-between;">
+                  <button type="button" class="seg-btn active" id="mode-exam-btn" onclick="setQuizMode('exam')" style="flex: 1;">Nộp bài mới chấm</button>
+                  <button type="button" class="seg-btn" id="mode-practice-btn" onclick="setQuizMode('practice')" style="flex: 1;">Chấm từng câu</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-progress-bar-wrap">
+              <span id="progress-text" style="font-weight: 600; font-size: 0.9375rem;">Đã trả lời 0 / 20 câu</span>
+              <span id="score-pill-live" class="chip">Mỗi câu 0,5 điểm · Tổng 10,0 điểm</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-pills" role="group" aria-label="Lọc câu hỏi">
+                <button type="button" class="filter-pill active" id="filter-all" onclick="setQuizFilter('all')">Tất cả (20)</button>
+                <button type="button" class="filter-pill" id="filter-mcq" onclick="setQuizFilter('mcq')">Phần I: A/B/C/D (15)</button>
+                <button type="button" class="filter-pill" id="filter-tf" onclick="setQuizFilter('tf')">Phần II: Đúng/Sai (5)</button>
+                <button type="button" class="filter-pill" id="filter-unanswered" onclick="setQuizFilter('unanswered')">Chưa làm</button>
+                <button type="button" class="filter-pill" id="filter-wrong" onclick="setQuizFilter('wrong')" style="display: none;">Câu làm sai</button>
+              </div>
+            </div>
+
+            <!-- 20-Number Navigator -->
+            <div class="q-nav-grid" id="q-nav-grid" aria-label="Bảng chuyển nhanh 20 câu hỏi"></div>
+          </div>
+
+          <!-- Result Banner (Visible after submit) -->
+          <div class="result-banner" id="result-banner" aria-live="polite">
+            <span class="chip" id="result-tier-chip" style="justify-self: center;">Kết quả bài làm</span>
+            <div class="score-hero" id="result-score-hero">0,0 / 10</div>
+            <p id="result-summary-line" style="margin: 0; color: var(--on-surface-variant);"></p>
+            <div class="result-stats">
+              <div class="stat-box">
+                <div class="stat-num" id="stat-correct">0/20</div>
+                <div class="stat-lbl">Tổng số câu đúng</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="stat-mcq">0/15</div>
+                <div class="stat-lbl">Phần I (A/B/C/D)</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="stat-tf">0/5</div>
+                <div class="stat-lbl">Phần II (Đúng/Sai)</div>
+              </div>
+            </div>
+            <div class="action-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn-secondary" onclick="exportQuizReport()">Tải kết quả (.txt)</button>
+              <button type="button" class="btn-secondary" id="btn-reset-top" onclick="handleResetQuiz(this)">Làm lại bài thi</button>
+            </div>
+          </div>
+
+          <!-- Quiz Questions Container -->
+          <div class="quiz-list" id="quiz-list"></div>
+
+          <!-- Bottom Submit Bar -->
+          <div class="tile" style="text-align: center;">
+            <p class="inline-msg" id="quiz-feedback-msg"></p>
+            <div class="action-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn-primary" id="btn-submit-quiz" onclick="submitQuiz()">Nộp bài và chấm điểm</button>
+              <button type="button" class="btn-secondary" id="btn-reset-bottom" onclick="handleResetQuiz(this)">Làm lại từ đầu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <strong>Trường THPT Mộ Đức · Giáo viên: Nguyễn Thị Hồng Hoa</strong>
+        <span>Nội dung bám sát Kế hoạch bài dạy Bài 1 – Lớp 12 (YCCĐ 12.A1.1, 12.A1.2, 12.A1.3 theo Quyết định 2422/QĐ-BGDĐT), tham chiếu Luật Trí tuệ nhân tạo số 134/2025/QH15 và Khuyến nghị đạo đức AI của UNESCO.</span>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ===========================
+       1. CURRICULUM 3D DATA
+       =========================== */
+    const MODES_3D = [
+      {
+        id: 0,
+        badge: `Mô hình 01 · Vòng đời 8 giai đoạn`,
+        legend: `Kéo ngang để xoay vòng đời · Chạm khối 3D hoặc thẻ bên dưới`,
+        scenarioLabel: `Trạng thái ca "Lộ Trình":`,
+        scenarios: [
+          { key: `gap`, label: `Hiện trạng (4 lỗ hổng)` },
+          { key: `fixed`, label: `Sau khi lấp lỗ hổng` }
+        ],
+        items: [
+          {
+            num: `Giai đoạn 01`,
+            shortName: `Xác định vấn đề`,
+            title: `1. Xác định vấn đề (Thẻ G & thẻ bẫy E)`,
+            status: `ok`,
+            statusText: `Kiểm soát rõ`,
+            desc: `Xác định mục tiêu sư phạm khi ứng dụng AI, phạm vi áp dụng và quyết định có nên dùng AI hay không. (Lưu ý thẻ E về quy định chung không phải lỗ hổng).`,
+            fields: [
+              { k: `Điểm kiểm soát (Ai có quyền dừng, sửa?)`, v: `Hội đồng sư phạm và Hiệu trưởng Trường THPT Sông Mây.` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng chuyên môn được giao phụ trách dự án.` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Giáo viên, phụ huynh góp ý trong cuộc họp triển khai đầu năm.` },
+              { k: `Phương án dừng thay thế`, v: `Không kích hoạt hệ thống; giữ nguyên cách xếp nhóm theo đánh giá của giáo viên bộ môn.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 02`,
+            shortName: `Chuẩn bị dữ liệu`,
+            title: `2. Chuẩn bị dữ liệu (Thẻ P & lỗ hổng K)`,
+            status: `gap`,
+            statusText: `Lỗ hổng Thẻ K`,
+            desc: `Bàn giao bảng điểm (Thẻ P) và xử lí dữ liệu khuyết thiếu. Trong ca "Lộ Trình", công cụ tự điền giá trị cho ô điểm trống mà không ai trong trường duyệt.`,
+            fixedStatusText: `Đã lấp lỗ hổng`,
+            fixedFields: [
+              { k: `Điểm kiểm soát bổ sung`, v: `Tổ trưởng bộ môn và Phó Hiệu trưởng kiểm tra, phê duyệt quy tắc xử lí điểm thiếu trước khi nhập vào mô hình.` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng chuyên môn (dữ liệu đầu vào) và Kĩ sư dữ liệu công ty.` }
+            ],
+            fields: [
+              { k: `Điểm kiểm soát (Hiện trạng ca Lộ Trình)`, v: `Phó Hiệu trưởng kí bàn giao bảng điểm (P), nhưng BỎ TRỐNG quyền duyệt cách tự điền ô trống (Thẻ K).` },
+              { k: `Người chịu trách nhiệm`, v: `Chưa xác định người chịu trách nhiệm về thuật toán điền điểm khuyết (Lỗ hổng).` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Chưa có kênh cho học sinh kiểm tra dữ liệu điểm trước khi chạy AI.` },
+              { k: `Phương án dừng thay thế`, v: `Tạm dừng nhập dữ liệu nếu phát hiện ô điểm trống hoặc sai lệch; rà soát thủ công.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 03`,
+            shortName: `Thiết kế`,
+            title: `3. Thiết kế hệ thống (Thẻ S)`,
+            status: `ok`,
+            statusText: `Kiểm soát rõ`,
+            desc: `Xây dựng mô hình dự đoán, chọn thuật toán và thiết lập ngưỡng phân chia ba nhóm ôn tập (Nâng cao, Vững, Củng cố).`,
+            fields: [
+              { k: `Điểm kiểm soát (Ai có quyền dừng, sửa?)`, v: `Phó Hiệu trưởng duyệt phương án thiết kế; các tổ chuyên môn góp ý ngưỡng điểm.` },
+              { k: `Người chịu trách nhiệm`, v: `Công ty phần mềm (kĩ thuật) và Phó Hiệu trưởng chuyên môn (phê duyệt ngưỡng).` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Tổ chuyên môn phản biện tính phù hợp của ngưỡng phân nhóm.` },
+              { k: `Phương án dừng thay thế`, v: `Yêu cầu công ty điều chỉnh ngưỡng hoặc công thức tính trước khi thử nghiệm.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 04`,
+            shortName: `Thử nghiệm`,
+            title: `4. Thử nghiệm trước vận hành (Thẻ M)`,
+            status: `ok`,
+            statusText: `Kiểm soát rõ`,
+            desc: `Chạy thử nghiệm trên dữ liệu kiểm thử để đánh giá độ chính xác, phát hiện sai lệch trước khi áp dụng cho toàn khối 12.`,
+            fields: [
+              { k: `Điểm kiểm soát (Ai có quyền dừng, sửa?)`, v: `Tổ trưởng môn Toán có quyền yêu cầu sửa lỗi sai lệch khi thử nghiệm.` },
+              { k: `Người chịu trách nhiệm`, v: `Tổ trưởng chuyên môn (đánh giá nghiệp vụ) và Công ty phần mềm (sửa lỗi).` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Giáo viên tham gia thử nghiệm báo cáo kết quả bất thường.` },
+              { k: `Phương án dừng thay thế`, v: `Không cho chuyển sang giai đoạn Triển khai nếu sai số vượt ngưỡng cho phép.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 05`,
+            shortName: `Triển khai`,
+            title: `5. Triển khai (Lỗ hổng Thẻ H)`,
+            status: `gap`,
+            statusText: `Lỗ hổng Thẻ H`,
+            desc: `Đưa kết quả AI vào thực tế. Trong ca "Lộ Trình", kết quả xếp nhóm được đẩy thẳng lên sổ liên lạc điện tử mà không có người duyệt trung gian.`,
+            fixedStatusText: `Đã lấp lỗ hổng`,
+            fixedFields: [
+              { k: `Điểm kiểm soát bổ sung`, v: `Giáo viên chủ nhiệm và Tổ chuyên môn bắt buộc rà soát danh sách gợi ý trước khi công bố lên sổ liên lạc.` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng và Giáo viên chủ nhiệm từng lớp 12.` }
+            ],
+            fields: [
+              { k: `Điểm kiểm soát (Hiện trạng ca Lộ Trình)`, v: `BỎ TRỐNG: Không ai xem xét, phê duyệt kết quả trước khi gửi lên sổ liên lạc (Thẻ H).` },
+              { k: `Người chịu trách nhiệm`, v: `Không rõ chức danh phê duyệt cuối cùng; không được ghi "AI tự gửi".` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Học sinh và phụ huynh chỉ thấy kết quả đã công bố, chưa có bước xác nhận.` },
+              { k: `Phương án dừng thay thế`, v: `Khoá chức năng tự động gửi sổ liên lạc; giáo viên phát danh sách sau khi rà soát.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 06`,
+            shortName: `Giám sát`,
+            title: `6. Giám sát vận hành (Thẻ nhập nhằng N)`,
+            status: `warn`,
+            statusText: `Giám sát hình thức`,
+            desc: `Theo dõi độ tin cậy khi vận hành. Phó Hiệu trưởng nhận bảng thống kê nhưng không đối chiếu với kết quả học tập thực tế trên lớp của học sinh.`,
+            fixedStatusText: `Giám sát thực chất`,
+            fixedFields: [
+              { k: `Điểm kiểm soát bổ sung`, v: `Định kì 2 tuần/lần, giáo viên bộ môn đối chiếu nhóm AI xếp với điểm kiểm tra thực tế trên lớp.` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng chuyên môn cùng tổ trưởng chuyên môn.` }
+            ],
+            fields: [
+              { k: `Điểm kiểm soát (Hiện trạng ca Lộ Trình)`, v: `Có nhận thống kê nhưng thiếu tiêu chí đối chiếu thực tế — giám sát chưa thực chất (Thẻ N).` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng nhận báo cáo thống kê.` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Chưa có cơ chế đối chiếu phản hồi của giáo viên đứng lớp.` },
+              { k: `Phương án dừng thay thế`, v: `Nếu độ lệch giữa nhóm AI và năng lực thực tế quá lớn, tạm ngừng dùng kết quả.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 07`,
+            shortName: `Xử lí sự cố`,
+            title: `7. Xử lí sự cố (Lỗ hổng Thẻ L)`,
+            status: `gap`,
+            statusText: `Lỗ hổng Thẻ L`,
+            desc: `Tiếp nhận khiếu nại và khắc phục sai sót. Khi phụ huynh Ngân phản ánh kết quả xếp nhóm chưa đúng, không ai trong trường được giao quyền chuyển nhóm.`,
+            fixedStatusText: `Đã lấp lỗ hổng`,
+            fixedFields: [
+              { k: `Điểm kiểm soát bổ sung`, v: `Phó Hiệu trưởng và Tổ tư vấn học vụ có thẩm quyền xem xét đơn, điều chỉnh nhóm trong 48 giờ.` },
+              { k: `Người chịu trách nhiệm`, v: `Phó Hiệu trưởng phụ trách (tiếp nhận, xử lí) và Công ty phần mềm (sửa lỗi kĩ thuật).` }
+            ],
+            fields: [
+              { k: `Điểm kiểm soát (Hiện trạng ca Lộ Trình)`, v: `BỎ TRỐNG: Không ai trong nhà trường được giao quyền điều chỉnh nhóm khi có phản ánh (Thẻ L).` },
+              { k: `Người chịu trách nhiệm`, v: `Chưa phân công đầu mối tiếp nhận và xử lí khiếu nại.` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Phụ huynh gửi đơn nhưng không rõ quy trình giải quyết.` },
+              { k: `Phương án dừng thay thế`, v: `Áp dụng ngay quy trình xét chuyển nhóm thủ công dựa trên học bạ và đề xuất của giáo viên.` }
+            ]
+          },
+          {
+            num: `Giai đoạn 08`,
+            shortName: `Kết thúc sử dụng`,
+            title: `8. Kết thúc sử dụng (Lỗ hổng Thẻ Q)`,
+            status: `gap`,
+            statusText: `Lỗ hổng Thẻ Q`,
+            desc: `Ngừng vận hành hệ thống khi hết mục đích và xử lí, xoá bỏ an toàn dữ liệu cá nhân học sinh đã thu thập.`,
+            fixedStatusText: `Đã lấp lỗ hổng`,
+            fixedFields: [
+              { k: `Điểm kiểm soát bổ sung`, v: `Hiệu trưởng ra quyết định ngừng sử dụng sau kì thi; yêu cầu công ty bàn giao và xoá dữ liệu điểm cá nhân có biên bản xác nhận.` },
+              { k: `Người chịu trách nhiệm`, v: `Hiệu trưởng (quyết định ngừng) và Công ty phần mềm (xoá dữ liệu đúng cam kết).` }
+            ],
+            fields: [
+              { k: `Điểm kiểm soát (Hiện trạng ca Lộ Trình)`, v: `BỎ TRỐNG: Không ai được ghi quyền quyết định ngừng dùng hay yêu cầu xoá dữ liệu (Thẻ Q).` },
+              { k: `Người chịu trách nhiệm`, v: `Công ty vẫn giữ dữ liệu mà chưa có quy định thời hạn xoá bỏ.` },
+              { k: `Quyền phản đối của người bị ảnh hưởng`, v: `Học sinh, phụ huynh có quyền yêu cầu xoá dữ liệu cá nhân khi mục đích đã hoàn thành.` },
+              { k: `Phương án dừng thay thế`, v: `Chấm dứt hợp đồng vận hành và lưu trữ kết quả nội bộ theo quy định lưu trữ giáo dục.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: `Mô hình 02 · 5 Vai trò Luật AI 2025`,
+        legend: `Kéo ngang để xoay hệ sinh thái · Chạm vai trò để xem quyền và trách nhiệm`,
+        scenarioLabel: `Trọng tâm phân tích:`,
+        scenarios: [
+          { key: `roles`, label: `Quyền & trách nhiệm pháp lí` },
+          { key: `actions`, label: `Nối với Sử dụng · Vận hành · Tuỳ chỉnh` }
+        ],
+        items: [
+          {
+            num: `Vai trò 01`,
+            shortName: `Nhà phát triển`,
+            title: `1. Nhà phát triển (Developer)`,
+            status: `blue`,
+            statusText: `Điều 3 Luật AI 2025`,
+            desc: `Tổ chức, cá nhân nghiên cứu, thiết kế, xây dựng và huấn luyện mô hình/hệ thống AI. Trong hồ sơ "Lộ Trình", đây là công ty phần mềm xây dựng hệ thống.`,
+            fixedStatusText: `Tuỳ chỉnh & Thiết kế`,
+            fixedFields: [
+              { k: `Gắn với 3 việc của con người`, v: `Tuỳ chỉnh hệ thống ở mức lõi thuật toán, tham số mô hình và quy tắc xử lí dữ liệu đầu vào.` },
+              { k: `Trách nhiệm bàn giao`, v: `Không được tự ý cài đặt quy tắc điền điểm khuyết thiếu mà giấu bên triển khai.` }
+            ],
+            fields: [
+              { k: `Ví dụ trong ca "Lộ Trình"`, v: `Công ty phần mềm lập trình mô hình dự đoán điểm thi tốt nghiệp THPT.` },
+              { k: `Trách nhiệm chính`, v: `Bảo đảm an toàn kĩ thuật, minh bạch giới hạn mô hình và phối hợp sửa lỗi khi phát hiện sai lệch.` },
+              { k: `Điểm kiểm soát cần giữ`, v: `Kiểm thử độ công bằng trên dữ liệu mẫu trước khi bàn giao cho nhà trường.` }
+            ]
+          },
+          {
+            num: `Vai trò 02`,
+            shortName: `Nhà cung cấp`,
+            title: `2. Nhà cung cấp (Provider)`,
+            status: `blue`,
+            statusText: `Điều 3 & Điều 11`,
+            desc: `Tổ chức, cá nhân đưa hệ thống AI vào lưu thông hoặc cung cấp dịch vụ AI cho bên triển khai. Có thể trùng với nhà phát triển nếu công ty tự cung cấp trực tiếp.`,
+            fixedStatusText: `Cung ứng & Tuỳ chỉnh`,
+            fixedFields: [
+              { k: `Gắn với 3 việc của con người`, v: `Vận hành hạ tầng dịch vụ và hỗ trợ tuỳ chỉnh cấu hình phù hợp bối cảnh trường học.` },
+              { k: `Nghĩa vụ minh bạch (Điều 11 khoản 1)`, v: `Thiết kế để người dùng nhận biết rõ khi đang tương tác với hệ thống AI.` }
+            ],
+            fields: [
+              { k: `Ví dụ trong ca "Lộ Trình"`, v: `Công ty cung cấp tài khoản, tài liệu hướng dẫn và cam kết bảo mật dữ liệu cho Trường THPT Sông Mây.` },
+              { k: `Nghĩa vụ theo Luật AI 2025`, v: `Cung cấp thông tin đầy đủ về tính năng, điều kiện sử dụng và cảnh báo giới hạn cho bên triển khai.` },
+              { k: `Lưu ý trách nhiệm`, v: `Không được từ chối cung cấp nhật kí vận hành khi bên triển khai kiểm tra sự cố.` }
+            ]
+          },
+          {
+            num: `Vai trò 03`,
+            shortName: `Bên triển khai`,
+            title: `3. Bên triển khai (Deployer)`,
+            status: `blue`,
+            statusText: `Chủ thể quản trị`,
+            desc: `Tổ chức, cá nhân sử dụng hệ thống AI thuộc quyền quản lí của mình để phục vụ hoạt động nghiệp vụ (cách đọc hợp lí trong bài học: Nhà trường THPT).`,
+            fixedStatusText: `Vận hành & Tuỳ chỉnh ngưỡng`,
+            fixedFields: [
+              { k: `Gắn với 3 việc của con người`, v: `Vận hành toàn bộ quy trình áp dụng trong trường và tuỳ chỉnh ngưỡng điểm phù hợp năng lực học sinh.` },
+              { k: `Thẩm quyền phê duyệt`, v: `Phải giữ quyền dừng khẩn cấp, phê duyệt kết quả và ban hành quy chế giải quyết khiếu nại.` }
+            ],
+            fields: [
+              { k: `Ví dụ trong ca "Lộ Trình"`, v: `Ban Giám hiệu (Hiệu trưởng, Phó Hiệu trưởng) Trường THPT Sông Mây.` },
+              { k: `Trách nhiệm cốt lõi`, v: `Kiểm tra dữ liệu trước khi đưa vào dùng, phân công người giám sát thực chất, tiếp nhận phản đối và giải trình.` },
+              { k: `Căn cứ pháp lí (Điều 4 khoản 2)`, v: `Việc dùng AI không làm mất hay chuyển giao thẩm quyền và trách nhiệm của lãnh đạo nhà trường.` }
+            ]
+          },
+          {
+            num: `Vai trò 04`,
+            shortName: `Người sử dụng`,
+            title: `4. Người sử dụng (User / Operator)`,
+            status: `ok`,
+            statusText: `Kiểm chứng đầu ra`,
+            desc: `Cá nhân trực tiếp thao tác hoặc khai thác kết quả đầu ra của AI để thực hiện nhiệm vụ chuyên môn hàng ngày.`,
+            fixedStatusText: `Sử dụng trực tiếp`,
+            fixedFields: [
+              { k: `Gắn với 3 việc của con người`, v: `Sử dụng công cụ trong giờ dạy/quản lí, đối chiếu gợi ý AI với quan sát thực tế trên lớp.` },
+              { k: `Giới hạn kiểm soát`, v: `Không bị quy trách nhiệm cho lỗi hệ thống nếu không được trao quyền dừng/sửa, nhưng phải báo cáo ngay bất thường.` }
+            ],
+            fields: [
+              { k: `Ví dụ trong ca "Lộ Trình"`, v: `Giáo viên chủ nhiệm và giáo viên bộ môn tiếp nhận danh sách gợi ý xếp nhóm ôn tập.` },
+              { k: `Trách nhiệm thực hành`, v: `Không tin mặc định vào đầu ra AI; kiểm tra đối chiếu với quá trình học tập thực tế của từng học sinh.` },
+              { k: `Quyền hạn cần có`, v: `Quyền đề nghị tạm hoãn công bố danh sách hoặc kiến nghị điều chỉnh nhóm cho học sinh.` }
+            ]
+          },
+          {
+            num: `Vai trò 05`,
+            shortName: `Người bị ảnh hưởng`,
+            title: `5. Người bị ảnh hưởng (Affected Person)`,
+            status: `warn`,
+            statusText: `Quyền được giải thích`,
+            desc: `Cá nhân chịu tác động trực tiếp hoặc gián tiếp từ quyết định do hệ thống AI hỗ trợ hoặc tự động tạo ra.`,
+            fixedStatusText: `Phản hồi & Giám sát xã hội`,
+            fixedFields: [
+              { k: `Gắn với quyền con người`, v: `Dù không trực tiếp vận hành AI, người bị ảnh hưởng giữ vai trò phản hồi giúp phát hiện sai sót thực tế.` },
+              { k: `Bảo vệ dữ liệu`, v: `Có quyền được biết dữ liệu điểm số của mình được xử lí thế nào và yêu cầu xoá khi kết thúc.` }
+            ],
+            fields: [
+              { k: `Ví dụ trong ca "Lộ Trình"`, v: `Học sinh lớp 12 (như em Ngân) và phụ huynh học sinh.` },
+              { k: `Quyền cơ bản`, v: `Được biết khi quyết định có AI tham gia, được giải thích căn cứ, được phản đối và yêu cầu con người xem xét lại.` },
+              { k: `Thông điệp bài học`, v: `Mọi hệ thống AI đều phải đặt quyền lợi, sự công bằng và an toàn của người bị ảnh hưởng làm trung tâm.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: `Mô hình 03 · 5 Bước ra quyết định`,
+        legend: `Kéo ngang để xoay luồng quyết định · Chú ý ranh giới tại Bước 4`,
+        scenarioLabel: `Chế độ Bước 4 (Chọn & Phê duyệt):`,
+        scenarios: [
+          { key: `suggest`, label: `AI gợi ý (Con người duyệt)` },
+          { key: `auto`, label: `AI tự quyết định (Rủi ro)` }
+        ],
+        items: [
+          {
+            num: `Bước 01`,
+            shortName: `Thu thập dữ liệu`,
+            title: `Bước 1. Thu thập và chuẩn bị thông tin đầu vào`,
+            status: `ok`,
+            statusText: `Con người kiểm soát dữ liệu`,
+            desc: `Xác định nguồn dữ liệu nào được phép đưa vào hệ thống để phục vụ quyết định (Thẻ A: Xếp nhóm ôn tập; Thẻ D: Gỡ video vi phạm).`,
+            fixedStatusText: `Dữ liệu đầu vào`,
+            fixedFields: [
+              { k: `AI làm gì?`, v: `Tiếp nhận, tổng hợp nhanh bảng điểm hoặc quét khung hình/âm thanh video theo định dạng.` },
+              { k: `Con người làm gì & Ai quyết định?`, v: `Con người (Phó Hiệu trưởng/Quản trị viên) quyết định phạm vi dữ liệu hợp lệ và kiểm tra dữ liệu bị thiếu.` }
+            ],
+            fields: [
+              { k: `AI làm gì?`, v: `Thu nhận và chuẩn hoá dữ liệu đầu vào với tốc độ cao.` },
+              { k: `Con người làm gì?`, v: `Chọn nguồn dữ liệu đúng mục đích, loại bỏ dữ liệu nhạy cảm không cần thiết và kiểm tra tính đầy đủ.` },
+              { k: `Ai quyết định ở bước này?`, v: `Con người quyết định tiêu chuẩn dữ liệu đầu vào.` }
+            ]
+          },
+          {
+            num: `Bước 02`,
+            shortName: `Phân tích`,
+            title: `Bước 2. Phân tích, chấm điểm hoặc phân loại`,
+            status: `blue`,
+            statusText: `AI hỗ trợ tính toán`,
+            desc: `Mô hình AI tìm mẫu từ dữ liệu để dự đoán điểm thi (Thẻ A) hoặc tính xác suất nội dung vi phạm quy định (Thẻ D).`,
+            fixedStatusText: `Mô hình xử lí`,
+            fixedFields: [
+              { k: `AI làm gì?`, v: `Tính toán điểm dự đoán hoặc mức độ tin cậy dựa trên dữ liệu đã huấn luyện.` },
+              { k: `Con người làm gì & Ai quyết định?`, v: `Con người thiết lập ngưỡng đánh giá và nhận biết các trường hợp ngoại lệ mà máy dễ hiểu sai.` }
+            ],
+            fields: [
+              { k: `AI làm gì?`, v: `Chạy thuật toán phân tích, ước tính điểm hoặc gắn nhãn sơ bộ.` },
+              { k: `Con người làm gì?`, v: `Xác định tiêu chí, ngưỡng phân loại và kiểm tra xem mô hình có thiên lệch hay không.` },
+              { k: `Ai quyết định ở bước này?`, v: `Con người quyết định tiêu chí và ngưỡng phân tích.` }
+            ]
+          },
+          {
+            num: `Bước 03`,
+            shortName: `Đề xuất`,
+            title: `Bước 3. Đề xuất phương án`,
+            status: `blue`,
+            statusText: `AI đưa gợi ý`,
+            desc: `AI xuất danh sách đề xuất phương án (ví dụ: gợi ý xếp em Ngân vào nhóm Củng cố hoặc gắn cờ cảnh báo video).`,
+            fixedStatusText: `Phương án dự thảo`,
+            fixedFields: [
+              { k: `AI làm gì?`, v: `Sắp xếp các lựa chọn hoặc đề xuất hành động kèm lí do định lượng.` },
+              { k: `Con người làm gì & Ai quyết định?`, v: `Con người đọc các phương án gợi ý, đối chiếu hoàn cảnh thực tế trước khi chuyển sang bước duyệt.` }
+            ],
+            fields: [
+              { k: `AI làm gì?`, v: `Đưa ra một hoặc nhiều phương án đề xuất dựa trên kết quả phân tích.` },
+              { k: `Con người làm gì?`, v: `Đánh giá độ tin cậy của đề xuất, bổ sung thông tin bối cảnh mà dữ liệu không phản ánh được.` },
+              { k: `Ai quyết định ở bước này?`, v: `AI chỉ đề xuất; chưa có hiệu lực áp dụng lên con người.` }
+            ]
+          },
+          {
+            num: `Bước 04`,
+            shortName: `Chọn & Phê duyệt`,
+            title: `Bước 4. Chọn và phê duyệt quyết định (Ranh giới then chốt)`,
+            status: `ok`,
+            statusText: `AI gợi ý · Người duyệt`,
+            desc: `Đây là điểm quyết định kết quả có chính thức có hiệu lực hay không. Với việc ảnh hưởng lớn (việc học, kết quả thi, tiền bạc), không được để AI thay con người!`,
+            fixedStatusText: `AI tự quyết định (Cảnh báo)`,
+            fixedFields: [
+              { k: `Hiện trạng khi AI tự quyết định`, v: `Kết quả có hiệu lực ngay lập tức (tự gửi sổ liên lạc hoặc tự gỡ video) mà không qua người có thẩm quyền xem trước.` },
+              { k: `Cái được vs Cái mất`, v: `ĐƯỢC: Tốc độ xử lí tức thì, giảm nhân lực trực tiếp. MẤT: Mất khả năng kiểm chứng và sửa sai kịp thời trước khi gây thiệt hại.` }
+            ],
+            fields: [
+              { k: `AI làm gì?`, v: `Hiển thị phương án gợi ý hàng đầu kèm dữ liệu hỗ trợ cho người có thẩm quyền.` },
+              { k: `Con người làm gì?`, v: `Giáo viên/Cán bộ có thẩm quyền xem xét, kiểm chứng ca bất thường và bấm duyệt hoặc chỉnh sửa.` },
+              { k: `Ai quyết định ở bước này?`, v: `Con người có thẩm quyền! Việc nhỏ có thể trao quyền cho AI nhưng chính con người quyết định việc trao quyền đó.` }
+            ]
+          },
+          {
+            num: `Bước 05`,
+            shortName: `Thực thi & Xem xét lại`,
+            title: `Bước 5. Thực thi, giám sát và xem xét lại`,
+            status: `ok`,
+            statusText: `Bảo đảm đường khiếu nại`,
+            desc: `Công bố quyết định, ghi nhật kí đầy đủ và mở kênh tiếp nhận phản đối để con người xem xét lại khi có sai sót.`,
+            fixedStatusText: `Khắc phục hậu quả`,
+            fixedFields: [
+              { k: `AI làm gì?`, v: `Ghi nhận nhật kí thao tác và gửi thông báo kết quả đã được duyệt.` },
+              { k: `Con người làm gì & Ai quyết định?`, v: `Con người tiếp nhận phản ánh từ người bị ảnh hưởng, giải trình và quyết định điều chỉnh lại kết quả.` }
+            ],
+            fields: [
+              { k: `AI làm gì?`, v: `Lưu trữ nhật kí hệ thống phục vụ đối chiếu kiểm tra khi cần thiết.` },
+              { k: `Con người làm gì?`, v: `Lắng nghe phản hồi, đối chiếu hồ sơ nhật kí và thực hiện điều chỉnh công bằng cho người bị ảnh hưởng.` },
+              { k: `Ai quyết định ở bước này?`, v: `Con người quyết định phương án khắc phục và chịu trách nhiệm giải trình.` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: `Mô hình 04 · 3 Thành phần giải trình`,
+        legend: `Kéo ngang để xoay cấu trúc kiềng 3 chân · Đối chiếu thư trả lời`,
+        scenarioLabel: `Kiểm chứng thư trả lời:`,
+        scenarios: [
+          { key: `good`, label: `Thư chuẩn giải trình (Đủ 3 thành phần)` },
+          { key: `bad`, label: `Thư "Máy tự xếp" (Sụp đổ giải trình)` }
+        ],
+        items: [
+          {
+            num: `Thành phần 01`,
+            shortName: `Giải thích`,
+            title: `1. Giải thích căn cứ và quy trình`,
+            status: `ok`,
+            statusText: `Đáp ứng chuẩn`,
+            desc: `Làm rõ vì sao quyết định được đưa ra, AI đóng vai trò gì và con người đã xem xét những căn cứ nào.`,
+            fixedStatusText: `Thiếu hoàn toàn (Đổ cho máy)`,
+            fixedFields: [
+              { k: `Cách trả lời sai trong Thư 1`, v: `"Hệ thống AI tự động xếp nhóm theo thuật toán khách quan, nhà trường không can thiệp."` },
+              { k: `Kết quả kiểm chứng nhật kí`, v: `Sai sự thật và thiếu thành phần giải thích: nhật kí cho thấy điểm thiếu bị tự điền và ngưỡng do người cài đặt.` }
+            ],
+            fields: [
+              { k: `Yêu cầu đạt chuẩn`, v: `Nêu rõ tiêu chí xếp nhóm, nguồn điểm đã dùng và những khâu nào AI hỗ trợ, khâu nào con người duyệt.` },
+              { k: `Đối chiếu Luật AI 2025`, v: `Bảo đảm tính minh bạch và khả năng giải thích về quyết định, hệ quả của hệ thống AI (Điều 4 khoản 3).` },
+              { k: `Lưu ý đạo đức`, v: `Giải trình không phải là tìm người để đổ lỗi, mà là minh bạch lí do để người bị ảnh hưởng hiểu.` }
+            ]
+          },
+          {
+            num: `Thành phần 02`,
+            shortName: `Cung cấp thông tin`,
+            title: `2. Cung cấp thông tin trung thực và đường khiếu nại`,
+            status: `ok`,
+            statusText: `Đáp ứng chuẩn`,
+            desc: `Cung cấp dữ liệu nhật kí liên quan một cách trung thực kèm hướng dẫn cụ thể cách đề nghị xem xét lại và thời hạn trả lời.`,
+            fixedStatusText: `Che giấu nhật kí`,
+            fixedFields: [
+              { k: `Cách trả lời sai trong Thư 1`, v: `Không cung cấp bản trích xuất dữ liệu điểm đã nhập, không nêu đầu mối tiếp nhận khiếu nại hay thời hạn phản hồi.` },
+              { k: `Tác động đến phụ huynh`, v: `Người bị ảnh hưởng không biết làm sao để chứng minh sai sót hoặc yêu cầu sửa kết quả.` }
+            ],
+            fields: [
+              { k: `Yêu cầu đạt chuẩn`, v: `Trung thực với nhật kí hệ thống (kể cả khi có lỗi điền ô trống), nêu rõ nơi nộp đơn xem xét lại và hạn trả lời cụ thể.` },
+              { k: `Đối chiếu bảng kiểm 6 dòng`, v: `Kiểm tra đồng thời dữ liệu hồ sơ và quyền được phản đối của người bị ảnh hưởng.` },
+              { k: `Gợi ý dòng thứ 7 của lớp`, v: `Ai giám sát, khắc phục và có quyền dừng hệ thống khi phát hiện lỗi hàng loạt?` }
+            ]
+          },
+          {
+            num: `Thành phần 03`,
+            shortName: `Chịu trách nhiệm`,
+            title: `3. Chịu trách nhiệm của người có thẩm quyền`,
+            status: `ok`,
+            statusText: `Đáp ứng chuẩn`,
+            desc: `Chỉ rõ chức danh cụ thể đứng ra nhận trách nhiệm trước quyết định và thực hiện biện pháp khắc phục kịp thời.`,
+            fixedStatusText: `Đùn đẩy sang hệ thống`,
+            fixedFields: [
+              { k: `Cách trả lời sai trong Thư 1`, v: `Đẩy trách nhiệm sang "máy" hoặc "phần mềm", không ghi tên chức danh nào chịu trách nhiệm cuối cùng.` },
+              { k: `Vi phạm nguyên tắc`, v: `Trái Điều 4 khoản 2 Luật AI 2025 và Khuyến nghị UNESCO QT1, QT3 về quy trách nhiệm cho thể nhân/pháp nhân.` }
+            ],
+            fields: [
+              { k: `Yêu cầu đạt chuẩn`, v: `Phó Hiệu trưởng chuyên môn (hoặc Hiệu trưởng) đứng tên giải trình, cam kết rà soát lại trường hợp của em Ngân và lấp lỗ hổng.` },
+              { k: `Đối chiếu UNESCO QT1 & QT3`, v: `Luôn quy được trách nhiệm cho thể nhân hoặc pháp nhân ở mọi giai đoạn của vòng đời AI.` },
+              { k: `Thông điệp cốt lõi`, v: `"Máy xếp" không phải là giải trình; công cụ AI chỉ hỗ trợ, con người mới chịu trách nhiệm.` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ===========================
+       2. 20 QUIZ QUESTIONS DATA
+       =========================== */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        type: `mcq`,
+        topic: `8 giai đoạn vòng đời AI`,
+        stem: `Theo phụ lục thuật ngữ của Khung nội dung Giáo dục AI, thứ tự đúng của 8 giai đoạn trong vòng đời một hệ thống AI là gì?`,
+        options: [
+          `Xác định vấn đề → Thiết kế → Chuẩn bị dữ liệu → Thử nghiệm → Triển khai → Giám sát → Xử lí sự cố → Kết thúc sử dụng`,
+          `Xác định vấn đề → Chuẩn bị dữ liệu → Thiết kế → Thử nghiệm → Triển khai → Giám sát → Xử lí sự cố → Kết thúc sử dụng`,
+          `Chuẩn bị dữ liệu → Xác định vấn đề → Thiết kế → Mua bán → Triển khai → Bảo trì → Xử lí sự cố → Kết thúc sử dụng`,
+          `Xác định vấn đề → Chuẩn bị dữ liệu → Huấn luyện → Triển khai → Thử nghiệm → Giám sát → Xử lí sự cố → Kết thúc sử dụng`
+        ],
+        answer: 1,
+        explanation: `Thứ tự chuẩn gồm 8 giai đoạn: Xác định vấn đề → Chuẩn bị dữ liệu → Thiết kế → Thử nghiệm → Triển khai → Giám sát → Xử lí sự cố → Kết thúc sử dụng (không thêm các khâu như "mua bán" hay "bảo trì").`
+      },
+      {
+        id: 2,
+        type: `mcq`,
+        topic: `Lỗ hổng vòng đời (Thẻ K)`,
+        stem: `Trong hồ sơ dự án "Lộ Trình", ở giai đoạn Chuẩn bị dữ liệu (thẻ K), việc công cụ tự điền điểm cho các ô trống mà không ai trong nhà trường được hỏi ý kiến hay phê duyệt phản ánh điều gì?`,
+        options: [
+          `Tính tự động hoá hoàn hảo giúp giảm tải hoàn toàn cho giáo viên`,
+          `Lỗi phần cứng máy chủ do thiếu dung lượng lưu trữ`,
+          `Lỗ hổng kiểm soát và trách nhiệm ở giai đoạn Chuẩn bị dữ liệu`,
+          `Lỗi do học sinh tự ý sửa bảng điểm cá nhân`
+        ],
+        answer: 2,
+        explanation: `Lỗ hổng kiểm soát có thể nằm ở bất kì giai đoạn nào, kể cả khâu ít ai để ý như Chuẩn bị dữ liệu. Khi quy tắc xử lí ô điểm trống không được người có trách nhiệm phê duyệt, kết quả xếp nhóm phía sau có nguy cơ sai lệch.`
+      },
+      {
+        id: 3,
+        type: `mcq`,
+        topic: `Giám sát thực chất (Thẻ N)`,
+        stem: `Ở giai đoạn Giám sát của ca "Lộ Trình" (thẻ N), Phó Hiệu trưởng nhận bảng thống kê nhưng không ai đối chiếu với kết quả học tập thực tế trên lớp. Nhận định nào sau đây chính xác nhất?`,
+        options: [
+          `Đã bảo đảm đầy đủ trách nhiệm giám sát vì có người nhận báo cáo`,
+          `Đây là giám sát không thực chất, có thể lập luận xem là một lỗ hổng kiểm soát`,
+          `Thuộc giai đoạn Kết thúc sử dụng vì năm học sắp kết thúc`,
+          `Không cần đối chiếu vì mô hình AI luôn chính xác hơn giáo viên`
+        ],
+        answer: 1,
+        explanation: `Chỉ nhận số liệu thống kê mà không đối chiếu với thực tế học tập trên lớp là giám sát hình thức, không phát hiện được sai sót khi hệ thống vận hành.`
+      },
+      {
+        id: 4,
+        type: `mcq`,
+        topic: `Kết thúc sử dụng (Thẻ Q)`,
+        stem: `Vì sao giai đoạn "Kết thúc sử dụng" trong vòng đời hệ thống AI vẫn bắt buộc phải có người giữ quyền kiểm soát và chịu trách nhiệm?`,
+        options: [
+          `Để quyết định thời điểm ngừng vận hành và bảo đảm xử lí, xoá bỏ an toàn dữ liệu người dùng`,
+          `Để tiếp tục lưu giữ và bán dữ liệu bảng điểm cho các đơn vị khác`,
+          `Vì hệ thống AI không thể tự tắt nguồn điện máy chủ`,
+          `Để chuyển giao toàn bộ trách nhiệm pháp lí sang cho phụ huynh`
+        ],
+        answer: 0,
+        explanation: `Ở giai đoạn Kết thúc sử dụng (thẻ Q), nếu không quy định rõ ai có quyền quyết định ngừng dùng và xoá dữ liệu, dữ liệu cá nhân của học sinh sẽ bị công ty giữ lại vô thời hạn gây rủi ro quyền riêng tư.`
+      },
+      {
+        id: 5,
+        type: `mcq`,
+        topic: `Nguyên tắc xác định trách nhiệm`,
+        stem: `Khi lập bản đồ vòng đời hệ thống AI, tại hàng "Ai chịu trách nhiệm?", cách ghi nào sau đây là đúng nguyên tắc kiểm soát và an toàn?`,
+        options: [
+          `Ghi "Hệ thống AI Lộ Trình" vì phần mềm trực tiếp tính toán`,
+          `Ghi "Thuật toán tự động" tại những bước máy chạy tự động`,
+          `Ghi chức danh hoặc vai trò cụ thể của con người/tổ chức (ví dụ: Phó Hiệu trưởng, Tổ trưởng…)`,
+          `Có thể để trống nếu nhà trường đã mua bản quyền phần mềm`
+        ],
+        answer: 2,
+        explanation: `Không bao giờ ghi "AI" hay "hệ thống" vào hàng trách nhiệm; ô bỏ trống là lỗ hổng. Chỉ con người hoặc tổ chức có quyền dừng, sửa mới có thể chịu trách nhiệm.`
+      },
+      {
+        id: 6,
+        type: `mcq`,
+        topic: `5 vai trò theo Luật AI 2025`,
+        stem: `Theo Điều 3 Luật Trí tuệ nhân tạo số 134/2025/QH15, trong tình huống Trường THPT Sông Mây đưa phần mềm AI "Lộ Trình" của công ty công nghệ vào xếp nhóm ôn tập, nhà trường đóng vai trò chính nào?`,
+        options: [
+          `Nhà phát triển`,
+          `Bên triển khai`,
+          `Người bị ảnh hưởng`,
+          `Nhà cung cấp độc quyền`
+        ],
+        answer: 1,
+        explanation: `Trong mô hình đọc hợp lí theo Điều 3 Luật Trí tuệ nhân tạo: Công ty phần mềm là nhà phát triển, nhà cung cấp; Nhà trường đưa hệ thống vào áp dụng là bên triển khai.`
+      },
+      {
+        id: 7,
+        type: `mcq`,
+        topic: `5 vai trò theo Luật AI 2025`,
+        stem: `Giáo viên trực tiếp dùng danh sách gợi ý từ hệ thống AI để tổ chức ôn tập, còn học sinh và cha mẹ nhận kết quả xếp nhóm. Theo Luật AI 2025, họ lần lượt tương ứng với hai vai trò nào?`,
+        options: [
+          `Nhà cung cấp và Nhà phát triển`,
+          `Bên triển khai và Người sử dụng`,
+          `Người sử dụng và Người bị ảnh hưởng`,
+          `Nhà phát triển và Người giám sát`
+        ],
+        answer: 2,
+        explanation: `Giáo viên khai thác kết quả của hệ thống trong công việc là Người sử dụng; học sinh và phụ huynh chịu tác động của quyết định xếp nhóm là Người bị ảnh hưởng.`
+      },
+      {
+        id: 8,
+        type: `mcq`,
+        topic: `Luật AI số 134/2025/QH15`,
+        stem: `Khoản 2 Điều 4 Luật Trí tuệ nhân tạo số 134/2025/QH15 khẳng định nguyên tắc cơ bản nào về mối quan hệ giữa AI và con người?`,
+        options: [
+          `AI thay thế toàn bộ thẩm quyền của con người ở những công việc phức tạp`,
+          `Trí tuệ nhân tạo phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người`,
+          `Con người chỉ cần kiểm tra ở bước cài đặt ban đầu`,
+          `Sử dụng AI đồng nghĩa với việc miễn trừ trách nhiệm của người phê duyệt`
+        ],
+        answer: 1,
+        explanation: `Câu đầu khoản 2 Điều 4 Luật Trí tuệ nhân tạo nêu rõ: "Trí tuệ nhân tạo phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người", đồng thời phải bảo đảm sự kiểm soát và khả năng can thiệp của con người.`
+      },
+      {
+        id: 9,
+        type: `mcq`,
+        topic: `Nghĩa vụ minh bạch tương tác`,
+        stem: `Theo khoản 1 Điều 11 Luật Trí tuệ nhân tạo số 134/2025/QH15, nhà cung cấp có nghĩa vụ gì khi hệ thống AI tương tác trực tiếp với con người?`,
+        options: [
+          `Thiết kế và vận hành để người sử dụng nhận biết khi đang tương tác với hệ thống AI`,
+          `Cho phép AI tự động ra quyết định kỉ luật không cần thông báo`,
+          `Giữ kín việc sử dụng AI để tăng tính bất ngờ`,
+          `Từ chối mọi yêu cầu xem xét lại từ phía người sử dụng`
+        ],
+        answer: 0,
+        explanation: `Khoản 1 Điều 11 quy định nhà cung cấp phải bảo đảm hệ thống AI tương tác trực tiếp với con người được thiết kế và vận hành để người sử dụng nhận biết mình đang tương tác với hệ thống AI (trừ trường hợp pháp luật có quy định khác).`
+      },
+      {
+        id: 10,
+        type: `mcq`,
+        topic: `5 bước ra quyết định`,
+        stem: `Trong khung 5 bước của quá trình ra quyết định có AI tham gia, bước nào giúp phân biệt rõ AI đang "gợi ý" hay đã "tự quyết định"?`,
+        options: [
+          `Bước 1: Thu thập dữ liệu đầu vào`,
+          `Bước 2: Phân tích và tính toán dữ liệu`,
+          `Bước 4: Chọn và phê duyệt`,
+          `Bước 5: Lưu trữ hồ sơ sau khi kết thúc`
+        ],
+        answer: 2,
+        explanation: `Ở Bước 4 (Chọn và phê duyệt), nếu sau khi AI đưa ra kết quả có người có thẩm quyền xem xét trước khi kết quả có hiệu lực thì AI đang "gợi ý"; nếu kết quả tự động có hiệu lực ngay thì AI đang "tự quyết định".`
+      },
+      {
+        id: 11,
+        type: `mcq`,
+        topic: `Quyết định ảnh hưởng lớn`,
+        stem: `Đối với những quyết định có tác động lớn đến con người (như việc học, kết quả thi cử, tiền bạc), nguyên tắc kiểm soát tại bước Chọn và phê duyệt là gì?`,
+        options: [
+          `Giao toàn quyền cho AI tự quyết định để bảo đảm tiến độ nhanh nhất`,
+          `Bắt buộc cần người có thẩm quyền xem xét trước khi kết quả có hiệu lực`,
+          `Chỉ cần xem xét lại nếu toàn bộ lớp học cùng gửi đơn phản đối`,
+          `Bỏ qua bước thử nghiệm để tiết kiệm chi phí vận hành`
+        ],
+        answer: 1,
+        explanation: `Với quyết định ảnh hưởng lớn, bước chọn và phê duyệt cần người có thẩm quyền xem xét trước khi kết quả có hiệu lực để tránh sai sót gây tổn hại quyền lợi của người học.`
+      },
+      {
+        id: 12,
+        type: `mcq`,
+        topic: `Đánh đổi khi AI tự quyết định`,
+        stem: `Nếu để AI tự quyết định ở bước Chọn và phê duyệt mà không có người kiểm tra trước khi kết quả có hiệu lực, hệ thống thường đạt được cái được gì và đối mặt cái mất nào?`,
+        options: [
+          `Được tốc độ xử lí nhanh; mất khả năng phát hiện và sửa sai kịp thời`,
+          `Được sự đồng thuận tuyệt đối; mất dữ liệu nhật kí`,
+          `Được miễn trách nhiệm giải trình; mất chi phí phần mềm`,
+          `Được độ chính xác 100%; mất quyền riêng tư`
+        ],
+        answer: 0,
+        explanation: `Để AI tự quyết định giúp tăng tốc độ xử lí và giảm thao tác thủ công, nhưng làm mất khả năng rà soát, sửa sai kịp thời trước khi quyết định gây hậu quả.`
+      },
+      {
+        id: 13,
+        type: `mcq`,
+        topic: `3 thành phần giải trình`,
+        stem: `Ba thành phần cốt lõi cấu thành trách nhiệm giải trình đối với một quyết định có AI tham gia là gì?`,
+        options: [
+          `Tự động hoá, tốc độ cao và bảo mật mã nguồn`,
+          `Giải thích, cung cấp thông tin và chịu trách nhiệm`,
+          `Thu thập dữ liệu, huấn luyện mô hình và triển khai`,
+          `Thiết kế giao diện, kiểm thử và thương mại hoá`
+        ],
+        answer: 1,
+        explanation: `Giải trình gồm đủ 3 thành phần: (1) Giải thích căn cứ, lí do; (2) Cung cấp thông tin, hồ sơ và cách khiếu nại; (3) Chỉ rõ người/chức danh chịu trách nhiệm về quyết định và hệ quả.`
+      },
+      {
+        id: 14,
+        type: `mcq`,
+        topic: `Kiểm tra thư giải trình`,
+        stem: `Khi phụ huynh em Ngân gửi đơn hỏi lí do xếp nhóm ôn tập, nội dung phản hồi nào sau đây KHÔNG đạt yêu cầu về trách nhiệm giải trình?`,
+        options: [
+          `Giải thích rõ căn cứ điểm số và các tiêu chí phân nhóm đã áp dụng`,
+          `Nêu rõ quy trình đề nghị xem xét lại và thời hạn nhà trường trả lời`,
+          `Trả lời "Hệ thống AI tự động xếp theo thuật toán, nhà trường không can thiệp"`,
+          `Phó Hiệu trưởng phụ trách đứng tên tiếp nhận rà soát hồ sơ nhật kí`
+        ],
+        answer: 2,
+        explanation: `"Máy xếp" không phải là giải trình. Câu trả lời đẩy trách nhiệm sang thuật toán không có thành phần giải thích căn cứ, không cung cấp đường khiếu nại và không có người chịu trách nhiệm.`
+      },
+      {
+        id: 15,
+        type: `mcq`,
+        topic: `Căn cứ trong nước và quốc tế`,
+        stem: `Khi đối chiếu trách nhiệm giải trình, điểm khác biệt về tính chất áp dụng giữa Luật Trí tuệ nhân tạo số 134/2025/QH15 và Khuyến nghị đạo đức AI của UNESCO là gì?`,
+        options: [
+          `Cả hai đều chỉ là quy ước nội bộ trong lớp học`,
+          `Khuyến nghị UNESCO có chế tài xử phạt hành chính trực tiếp, còn Luật AI chỉ để tham khảo`,
+          `Luật AI là văn bản pháp luật bắt buộc thi hành trong nước; Khuyến nghị UNESCO là định hướng quốc tế không ràng buộc pháp lí trực tiếp`,
+          `Khuyến nghị UNESCO chỉ đề cập đến phần cứng, không đề cập đến vòng đời AI`
+        ],
+        answer: 2,
+        explanation: `Luật Trí tuệ nhân tạo số 134/2025/QH15 là văn bản quy phạm pháp luật trong nước; còn Khuyến nghị của UNESCO gửi các quốc gia thành viên mang tính định hướng chuẩn mực quốc tế, không ràng buộc pháp lí trực tiếp.`
+      },
+      {
+        id: 16,
+        type: `tf`,
+        topic: `Khung 8 giai đoạn vòng đời`,
+        stem: `Mô hình vòng đời AI gồm 8 giai đoạn là khung gợi ý để phân tích quyền kiểm soát, không phải chuẩn pháp lí duy nhất; ở mỗi giai đoạn quan trọng đều cần xác định rõ người có quyền dừng, sửa và người chịu trách nhiệm.`,
+        answer: true,
+        explanation: `Đúng. Theo kết luận Hoạt động 2.1, 8 giai đoạn theo phụ lục thuật ngữ của Khung nội dung là khung gợi ý phân tích, giúp bảo đảm không bỏ sót điểm kiểm soát ở bất kì khâu nào.`
+      },
+      {
+        id: 17,
+        type: `tf`,
+        topic: `Quyền kiểm soát và trách nhiệm`,
+        stem: `Một giáo viên hoặc cán bộ không được giao quyền dừng hay chỉnh sửa kết quả AI ở một giai đoạn vẫn phải chịu toàn bộ trách nhiệm khi giai đoạn đó xảy ra lỗi hệ thống.`,
+        answer: false,
+        explanation: `Sai. Nguyên tắc an toàn và trách nhiệm là không quy trách nhiệm cho người không có quyền dừng, sửa. Nếu ở một giai đoạn không ai có quyền dừng, sửa thì đó là lỗ hổng cần bổ sung phân quyền.`
+      },
+      {
+        id: 18,
+        type: `tf`,
+        topic: `Trao quyền ở việc nhỏ`,
+        stem: `Đối với những việc nhỏ, ít tác động nghiêm trọng, con người có thể để AI tự quyết định, nhưng chính con người là chủ thể quyết định việc trao quyền đó và cần thiết lập đường xem xét lại khi người bị ảnh hưởng đề nghị.`,
+        answer: true,
+        explanation: `Đúng. Kết luận Hoạt động 2.2 và Khuyến nghị UNESCO QT2 đều nhấn mạnh quyết định nhường quyền kiểm soát vẫn thuộc về con người và luôn phải có cơ chế xem xét lại.`
+      },
+      {
+        id: 19,
+        type: `tf`,
+        topic: `Bản chất trách nhiệm giải trình`,
+        stem: `Thực hiện trách nhiệm giải trình thực chất là quá trình truy tìm một cá nhân mắc lỗi để đổ toàn bộ trách nhiệm lên cá nhân đó nhằm kết thúc khiếu nại.`,
+        answer: false,
+        explanation: `Sai. "Giải trình không phải đổ lỗi." Giải trình nhằm minh bạch căn cứ quyết định, cung cấp thông tin trung thực và nhận trách nhiệm khắc phục sai sót, hoàn thiện quy trình.`
+      },
+      {
+        id: 20,
+        type: `tf`,
+        topic: `Đối chiếu bằng chứng nhật kí`,
+        stem: `Khi kiểm tra trách nhiệm giải trình của một tổ chức, không thể chỉ dựa vào lời khẳng định trong thư trả lời mà cần đối chiếu với bằng chứng thực tế trong hồ sơ và nhật kí hệ thống.`,
+        answer: true,
+        explanation: `Đúng. Trong Hoạt động 2.3, lời trình bày "không can thiệp" hay "máy tự làm" phải được kiểm chứng bằng nhật kí vận hành để phát hiện sự thật và lỗi khâu dữ liệu hay ngưỡng điểm.`
+      }
+    ];
+
+    /* ===========================
+       3. APP STATE & PERSISTENCE
+       =========================== */
+    let appState = {
+      mode3D: 0,
+      selectedNode: 0,
+      scenarios: { 0: `gap`, 1: `roles`, 2: `suggest`, 3: `good` },
+      quizMode: `exam`,
+      quizFilter: `all`,
+      studentName: ``,
+      studentClass: ``,
+      answers: {},
+      submitted: false
+    };
+
+    let autoSpin = true;
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let rootGroup = null;
+    let clickableMeshes = [];
+    let animFrameId = null;
+    let packetMesh = null;
+    let packetProgress = 0;
+    let targetYaw = 0;
+    let currentYaw = 0;
+    let targetPitch = 0.34;
+    let currentPitch = 0.34;
+    let cameraDistance = 8.4;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let pointerMoved = false;
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              scenarios: { ...appState.scenarios, ...(saved.scenarios || {}) },
+              answers: { ...(saved.answers || {}) }
+            };
+          }
+        } catch (err) {
+          /* fallback to default state */
+        }
+      }
+    }
+
+    /* ===========================
+       4. THREE.JS 3D SCENE ENGINE
+       =========================== */
+    function initThreeScene() {
+      const wrap = document.getElementById(`three-canvas-wrap`);
+      const fallback = document.getElementById(`stage-fallback`);
+      if (!wrap) return;
+
+      if (!window.THREE) {
+        if (fallback) fallback.style.display = `block`;
+        return;
+      }
+
+      try {
+        scene = new THREE.Scene();
+        const width = wrap.clientWidth || 640;
+        const height = wrap.clientHeight || 440;
+
+        camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.set(0, 2.6, cameraDistance);
+        camera.lookAt(0, 0, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height);
+        wrap.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0xffffff, 0.72);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        keyLight.position.set(6, 10, 8);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0x5ea8ff, 0.65);
+        rimLight.position.set(-7, 3, -6);
+        scene.add(rimLight);
+
+        // Subtle reference grid ring
+        const gridHelper = new THREE.GridHelper(12, 16, 0x2c3448, 0x1e2433);
+        gridHelper.position.y = -2.2;
+        scene.add(gridHelper);
+
+        rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        bindCanvasEvents(wrap);
+        window.addEventListener(`resize`, handleResize);
+
+        rebuild3DModel();
+        startRenderLoop();
+      } catch (e) {
+        if (fallback) fallback.style.display = `block`;
+      }
+    }
+
+    function handleResize() {
+      const wrap = document.getElementById(`three-canvas-wrap`);
+      if (!wrap || !renderer || !camera) return;
+      const w = wrap.clientWidth || 640;
+      const h = wrap.clientHeight || 440;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function bindCanvasEvents(wrap) {
+      const dom = renderer.domElement;
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      dom.addEventListener(`pointerdown`, function (e) {
+        isDragging = true;
+        pointerMoved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+
+      window.addEventListener(`pointermove`, function (e) {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          pointerMoved = true;
+        }
+        targetYaw += dx * 0.008;
+        targetPitch = Math.max(-0.2, Math.min(0.95, targetPitch + dy * 0.004));
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+
+      window.addEventListener(`pointerup`, function () {
+        isDragging = false;
+      });
+
+      dom.addEventListener(`click`, function (e) {
+        if (pointerMoved) return;
+        const rect = dom.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(clickableMeshes, false);
+        if (hits.length > 0) {
+          const hitObj = hits[0].object;
+          if (typeof hitObj.userData.nodeIndex === `number`) {
+            selectNode(hitObj.userData.nodeIndex);
+          }
+        }
+      });
+    }
+
+    function clearGroup(group) {
+      while (group.children.length > 0) {
+        const child = group.children[0];
+        group.remove(child);
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          if (Array.isArray(child.material)) {
+            child.material.forEach(function (m) { m.dispose(); });
+          } else {
+            child.material.dispose();
+          }
+        }
+      }
+      clickableMeshes = [];
+      packetMesh = null;
+    }
+
+    function makeNodeColor(status, scenarioKey) {
+      const cBlue = new THREE.Color(getToken(`--primary`) || `#006bd6`);
+      const cGreen = new THREE.Color(getToken(`--positive`) || `#248a3d`);
+      const cWarn = new THREE.Color(getToken(`--secondary`) || `#bf4800`);
+      const cErr = new THREE.Color(getToken(`--error`) || `#d70015`);
+
+      if (appState.mode3D === 0 && scenarioKey === `fixed`) {
+        return cGreen;
+      }
+      if (appState.mode3D === 2 && scenarioKey === `auto`) {
+        return status === `ok` ? cErr : cWarn;
+      }
+      if (appState.mode3D === 3 && scenarioKey === `bad`) {
+        return cErr;
+      }
+      if (status === `gap`) return cErr;
+      if (status === `warn`) return cWarn;
+      if (status === `ok`) return cGreen;
+      return cBlue;
+    }
+
+    function rebuild3DModel() {
+      if (!rootGroup || !window.THREE) return;
+      clearGroup(rootGroup);
+
+      const modeObj = MODES_3D[appState.mode3D];
+      const scenarioKey = appState.scenarios[appState.mode3D];
+      const count = modeObj.items.length;
+
+      const cPrimary = new THREE.Color(getToken(`--primary`) || `#006bd6`);
+      const cOutline = new THREE.Color(`#64748b`);
+
+      if (appState.mode3D === 0) {
+        // MODE 0: 8-Stage AI Lifecycle Orbital Ring
+        const radius = 3.0;
+        const ringGeo = new THREE.TorusGeometry(radius, 0.045, 16, 96);
+        const ringMat = new THREE.MeshStandardMaterial({
+          color: scenarioKey === `fixed` ? 0x248a3d : 0x3b82f6,
+          roughness: 0.35,
+          metalness: 0.4
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 2;
+        rootGroup.add(ring);
+
+        // Central human oversight hub
+        const hubGeo = new THREE.OctahedronGeometry(0.72, 1);
+        const hubMat = new THREE.MeshStandardMaterial({
+          color: cPrimary,
+          emissive: cPrimary,
+          emissiveIntensity: 0.28,
+          roughness: 0.25,
+          metalness: 0.6
+        });
+        const hub = new THREE.Mesh(hubGeo, hubMat);
+        rootGroup.add(hub);
+
+        modeObj.items.forEach(function (item, i) {
+          const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          const isSelected = i === appState.selectedNode;
+          const nodeColor = makeNodeColor(item.status, scenarioKey);
+
+          const isFractured = scenarioKey === `gap` && item.status === `gap`;
+          const geo = isFractured
+            ? new THREE.DodecahedronGeometry(isSelected ? 0.54 : 0.42, 0)
+            : new THREE.SphereGeometry(isSelected ? 0.52 : 0.40, 24, 24);
+          const mat = new THREE.MeshStandardMaterial({
+            color: nodeColor,
+            emissive: nodeColor,
+            emissiveIntensity: isSelected ? 0.55 : 0.22,
+            wireframe: isFractured && !isSelected,
+            roughness: 0.3,
+            metalness: 0.3
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(x, 0, z);
+          mesh.userData.nodeIndex = i;
+          rootGroup.add(mesh);
+          clickableMeshes.push(mesh);
+
+          // Protective human-control halo around secured nodes or selected node
+          if (!isFractured || isSelected) {
+            const haloGeo = new THREE.TorusGeometry(isSelected ? 0.72 : 0.56, 0.03, 12, 36);
+            const haloMat = new THREE.MeshBasicMaterial({ color: isSelected ? 0xffffff : nodeColor });
+            const halo = new THREE.Mesh(haloGeo, haloMat);
+            halo.position.set(x, 0, z);
+            halo.rotation.x = Math.PI / 2;
+            rootGroup.add(halo);
+          }
+
+          // Spoke connecting to human hub
+          const spokeGeo = new THREE.CylinderGeometry(0.018, 0.018, radius, 8);
+          const spokeMat = new THREE.MeshBasicMaterial({
+            color: isFractured ? 0xd70015 : 0x475569,
+            transparent: true,
+            opacity: isFractured ? 0.35 : 0.65
+          });
+          const spoke = new THREE.Mesh(spokeGeo, spokeMat);
+          spoke.position.set(x * 0.5, 0, z * 0.5);
+          spoke.rotation.z = Math.PI / 2;
+          spoke.rotation.y = -angle;
+          rootGroup.add(spoke);
+        });
+      } else if (appState.mode3D === 1) {
+        // MODE 1: 5 Roles Ecosystem Constellation
+        const aiCoreGeo = new THREE.IcosahedronGeometry(0.95, 0);
+        const aiCoreMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.35,
+          wireframe: true
+        });
+        rootGroup.add(new THREE.Mesh(aiCoreGeo, aiCoreMat));
+
+        const innerCoreGeo = new THREE.SphereGeometry(0.56, 24, 24);
+        const innerCoreMat = new THREE.MeshStandardMaterial({
+          color: cPrimary,
+          emissive: cPrimary,
+          emissiveIntensity: 0.4,
+          roughness: 0.2
+        });
+        rootGroup.add(new THREE.Mesh(innerCoreGeo, innerCoreMat));
+
+        // 3 action rings (Sử dụng, Vận hành, Tuỳ chỉnh)
+        [1.8, 2.5, 3.2].forEach(function (r, idx) {
+          const rGeo = new THREE.TorusGeometry(r, 0.015, 8, 64);
+          const rMat = new THREE.MeshBasicMaterial({
+            color: idx === 0 ? 0x248a3d : idx === 1 ? 0x006bd6 : 0xbf4800,
+            transparent: true,
+            opacity: 0.5
+          });
+          const tMesh = new THREE.Mesh(rGeo, rMat);
+          tMesh.rotation.x = Math.PI / 2 + (idx - 1) * 0.22;
+          tMesh.rotation.y = idx * 0.35;
+          rootGroup.add(tMesh);
+        });
+
+        const radius = 2.95;
+        modeObj.items.forEach(function (item, i) {
+          const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          const y = (i % 2 === 0 ? 0.55 : -0.45);
+          const isSelected = i === appState.selectedNode;
+          const nodeColor = makeNodeColor(item.status, scenarioKey);
+
+          const geo = new THREE.BoxGeometry(
+            isSelected ? 0.92 : 0.72,
+            isSelected ? 0.92 : 0.72,
+            isSelected ? 0.92 : 0.72
+          );
+          const mat = new THREE.MeshStandardMaterial({
+            color: nodeColor,
+            emissive: nodeColor,
+            emissiveIntensity: isSelected ? 0.55 : 0.25,
+            roughness: 0.25,
+            metalness: 0.4
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(x, y, z);
+          mesh.rotation.set(0.3, angle, 0.2);
+          mesh.userData.nodeIndex = i;
+          rootGroup.add(mesh);
+          clickableMeshes.push(mesh);
+
+          if (isSelected) {
+            const haloGeo = new THREE.TorusGeometry(0.85, 0.03, 12, 36);
+            const haloMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const halo = new THREE.Mesh(haloGeo, haloMat);
+            halo.position.set(x, y, z);
+            halo.rotation.x = Math.PI / 2;
+            rootGroup.add(halo);
+          }
+
+          // Connecting beam to core
+          const dist = Math.sqrt(x * x + y * y + z * z);
+          const beamGeo = new THREE.CylinderGeometry(0.025, 0.025, dist, 8);
+          const beamMat = new THREE.MeshBasicMaterial({
+            color: isSelected ? 0xffffff : nodeColor,
+            transparent: true,
+            opacity: isSelected ? 0.9 : 0.45
+          });
+          const beam = new THREE.Mesh(beamGeo, beamMat);
+          beam.position.set(x / 2, y / 2, z / 2);
+          beam.lookAt(x, y, z);
+          beam.rotateX(Math.PI / 2);
+          rootGroup.add(beam);
+        });
+      } else if (appState.mode3D === 2) {
+        // MODE 2: 5-Step Decision Pipeline with Step 4 Human Gate
+        const spacing = 1.45;
+        const startX = -((count - 1) * spacing) / 2;
+
+        // Track rail
+        const railGeo = new THREE.CylinderGeometry(0.05, 0.05, spacing * (count - 1) + 0.6, 12);
+        const railMat = new THREE.MeshStandardMaterial({
+          color: scenarioKey === `auto` ? 0xd70015 : 0x006bd6,
+          emissive: scenarioKey === `auto` ? 0xd70015 : 0x006bd6,
+          emissiveIntensity: 0.3
+        });
+        const rail = new THREE.Mesh(railGeo, railMat);
+        rail.rotation.z = Math.PI / 2;
+        rail.position.y = -0.3;
+        rootGroup.add(rail);
+
+        modeObj.items.forEach(function (item, i) {
+          const x = startX + i * spacing;
+          const y = (i - 2) * 0.25;
+          const isSelected = i === appState.selectedNode;
+          const isGateStep = i === 3;
+          let color = cPrimary;
+          if (isGateStep) {
+            color = scenarioKey === `auto` ? new THREE.Color(0xd70015) : new THREE.Color(0x248a3d);
+          } else if (i === 4 && scenarioKey === `auto`) {
+            color = new THREE.Color(0xbf4800);
+          }
+
+          const boxGeo = new THREE.BoxGeometry(0.95, isGateStep ? 1.45 : 0.85, 0.95);
+          const boxMat = new THREE.MeshStandardMaterial({
+            color: color,
+            emissive: color,
+            emissiveIntensity: isSelected ? 0.55 : 0.22,
+            roughness: 0.3,
+            metalness: 0.35
+          });
+          const stepMesh = new THREE.Mesh(boxGeo, boxMat);
+          stepMesh.position.set(x, y, 0);
+          stepMesh.userData.nodeIndex = i;
+          rootGroup.add(stepMesh);
+          clickableMeshes.push(stepMesh);
+
+          // Step 4 human-control arch/shield
+          if (isGateStep) {
+            const shieldGeo = new THREE.TorusGeometry(1.05, 0.06, 12, 36);
+            const shieldMat = new THREE.MeshStandardMaterial({
+              color: scenarioKey === `auto` ? 0xd70015 : 0x248a3d,
+              emissive: scenarioKey === `auto` ? 0xd70015 : 0x248a3d,
+              emissiveIntensity: 0.45,
+              wireframe: scenarioKey === `auto`
+            });
+            const shield = new THREE.Mesh(shieldGeo, shieldMat);
+            shield.position.set(x, y, 0);
+            shield.rotation.y = Math.PI / 2;
+            rootGroup.add(shield);
+          }
+
+          if (isSelected) {
+            const ringGeo = new THREE.TorusGeometry(0.75, 0.03, 12, 32);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.position.set(x, y + 0.95, 0);
+            ring.rotation.x = Math.PI / 2;
+            rootGroup.add(ring);
+          }
+        });
+
+        // Moving decision packet
+        const pGeo = new THREE.SphereGeometry(0.24, 16, 16);
+        const pMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: scenarioKey === `auto` ? 0xff4d4d : 0x38bdf8,
+          emissiveIntensity: 0.9
+        });
+        packetMesh = new THREE.Mesh(pGeo, pMat);
+        packetMesh.position.set(startX, 0.6, 0);
+        rootGroup.add(packetMesh);
+      } else {
+        // MODE 3: 3 Components Accountability Tripod / Prism
+        const radius = 2.15;
+        const isGood = scenarioKey === `good`;
+        const topColor = isGood ? new THREE.Color(0x248a3d) : new THREE.Color(0xd70015);
+
+        // Top Trust Capstone
+        const capGeo = new THREE.ConeGeometry(isGood ? 1.15 : 0.85, 0.95, 3);
+        const capMat = new THREE.MeshStandardMaterial({
+          color: topColor,
+          emissive: topColor,
+          emissiveIntensity: isGood ? 0.35 : 0.25,
+          wireframe: !isGood,
+          roughness: 0.3
+        });
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.set(0, isGood ? 1.45 : 0.85, 0);
+        cap.rotation.z = isGood ? 0 : 0.28;
+        rootGroup.add(cap);
+
+        // Base triangle
+        const baseGeo = new THREE.TorusGeometry(radius, 0.045, 12, 48);
+        const baseMat = new THREE.MeshBasicMaterial({
+          color: isGood ? 0x248a3d : 0xd70015,
+          transparent: true,
+          opacity: 0.5
+        });
+        const base = new THREE.Mesh(baseGeo, baseMat);
+        base.position.y = -1.1;
+        base.rotation.x = Math.PI / 2;
+        rootGroup.add(base);
+
+        modeObj.items.forEach(function (item, i) {
+          const angle = (i / 3) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          const isSelected = i === appState.selectedNode;
+          const col = isGood
+            ? (i === 0 ? cPrimary : i === 1 ? new THREE.Color(0x248a3d) : new THREE.Color(0x8944ab))
+            : new THREE.Color(0xd70015);
+
+          const pGeo = new THREE.CylinderGeometry(
+            isSelected ? 0.52 : 0.42,
+            isSelected ? 0.58 : 0.48,
+            isGood ? 2.4 : 1.4,
+            16
+          );
+          const pMat = new THREE.MeshStandardMaterial({
+            color: col,
+            emissive: col,
+            emissiveIntensity: isSelected ? 0.55 : 0.25,
+            wireframe: !isGood && !isSelected,
+            roughness: 0.28
+          });
+          const pillar = new THREE.Mesh(pGeo, pMat);
+          pillar.position.set(x, isGood ? 0 : -0.4, z);
+          if (!isGood) {
+            pillar.rotation.z = (i - 1) * 0.18;
+          }
+          pillar.userData.nodeIndex = i;
+          rootGroup.add(pillar);
+          clickableMeshes.push(pillar);
+
+          // Strut to capstone
+          const strutGeo = new THREE.CylinderGeometry(0.03, 0.03, 2.35, 8);
+          const strutMat = new THREE.MeshBasicMaterial({
+            color: isSelected ? 0xffffff : cOutline,
+            transparent: true,
+            opacity: isGood ? 0.8 : 0.35
+          });
+          const strut = new THREE.Mesh(strutGeo, strutMat);
+          strut.position.set(x * 0.5, isGood ? 0.75 : 0.2, z * 0.5);
+          strut.lookAt(0, isGood ? 1.45 : 0.85, 0);
+          strut.rotateX(Math.PI / 2);
+          rootGroup.add(strut);
+        });
+      }
+    }
+
+    function startRenderLoop() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const reducedMotion = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+
+      function animate() {
+        animFrameId = requestAnimationFrame(animate);
+        if (!renderer || !scene || !camera || !rootGroup) return;
+
+        if (autoSpin && !isDragging && !reducedMotion) {
+          targetYaw += 0.004;
+        }
+        currentYaw += (targetYaw - currentYaw) * 0.12;
+        currentPitch += (targetPitch - currentPitch) * 0.12;
+
+        rootGroup.rotation.y = currentYaw;
+        rootGroup.rotation.x = currentPitch;
+
+        if (packetMesh && appState.mode3D === 2) {
+          const speed = appState.scenarios[2] === `auto` ? 0.018 : 0.009;
+          packetProgress = (packetProgress + (reducedMotion ? 0 : speed)) % 1;
+          const totalSpan = 1.45 * 4;
+          const px = -totalSpan / 2 + packetProgress * totalSpan;
+          const py = ((packetProgress * 4) - 2) * 0.25 + 0.72;
+          packetMesh.position.set(px, py, 0);
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    /* ===========================
+       5. 3D UI CONTROLLERS
+       =========================== */
+    function switch3DMode(modeIdx) {
+      appState.mode3D = modeIdx;
+      appState.selectedNode = 0;
+      targetYaw = 0;
+      targetPitch = 0.32;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`tab-mode-${i}`);
+        if (btn) {
+          const isAct = i === modeIdx;
+          btn.classList.toggle(`active`, isAct);
+          btn.setAttribute(`aria-selected`, isAct ? `true` : `false`);
+        }
+      }
+      render3DInspector();
+      rebuild3DModel();
+      persistState();
+    }
+
+    function selectNode(nodeIdx) {
+      const modeObj = MODES_3D[appState.mode3D];
+      if (!modeObj || nodeIdx < 0 || nodeIdx >= modeObj.items.length) return;
+      appState.selectedNode = nodeIdx;
+
+      // Smoothly orient orbital views toward selected node
+      if (appState.mode3D === 0 || appState.mode3D === 1 || appState.mode3D === 3) {
+        const count = modeObj.items.length;
+        const angle = (nodeIdx / count) * Math.PI * 2 - Math.PI / 2;
+        targetYaw = -angle + Math.PI / 2;
+      }
+
+      render3DInspector();
+      rebuild3DModel();
+      persistState();
+    }
+
+    function setScenario(scenarioKey) {
+      appState.scenarios[appState.mode3D] = scenarioKey;
+      render3DInspector();
+      rebuild3DModel();
+      persistState();
+    }
+
+    function nudgeRotation(delta) {
+      autoSpin = false;
+      updateAutoSpinBtn();
+      targetYaw += delta;
+    }
+
+    function toggleAutoSpin() {
+      autoSpin = !autoSpin;
+      updateAutoSpinBtn();
+    }
+
+    function updateAutoSpinBtn() {
+      const btn = document.getElementById(`btn-autospin`);
+      if (!btn) return;
+      btn.innerHTML = autoSpin
+        ? `<i data-lucide="pause" aria-hidden="true"></i>`
+        : `<i data-lucide="play" aria-hidden="true"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function resetCameraView() {
+      targetYaw = 0;
+      targetPitch = 0.34;
+      autoSpin = true;
+      updateAutoSpinBtn();
+    }
+
+    function render3DInspector() {
+      const modeObj = MODES_3D[appState.mode3D];
+      const item = modeObj.items[appState.selectedNode] || modeObj.items[0];
+      const scenarioKey = appState.scenarios[appState.mode3D];
+      const useAlt = scenarioKey === modeObj.scenarios[1].key;
+
+      const stageBadge = document.getElementById(`stage-mode-badge`);
+      if (stageBadge) stageBadge.textContent = modeObj.badge;
+
+      const stageLegend = document.getElementById(`stage-legend`);
+      if (stageLegend) stageLegend.textContent = modeObj.legend;
+
+      const focusInd = document.getElementById(`stage-focus-indicator`);
+      if (focusInd) focusInd.textContent = `Đang xem: ${appState.selectedNode + 1}/${modeObj.items.length}`;
+
+      const badge = document.getElementById(`inspector-badge`);
+      if (badge) badge.textContent = item.num;
+
+      const statusChip = document.getElementById(`inspector-status`);
+      if (statusChip) {
+        statusChip.className = `chip`;
+        const statusTxt = (useAlt && item.fixedStatusText) ? item.fixedStatusText : item.statusText;
+        statusChip.textContent = statusTxt;
+        if (useAlt && appState.mode3D === 0) {
+          statusChip.classList.add(`success`);
+        } else if (useAlt && (appState.mode3D === 2 || appState.mode3D === 3)) {
+          statusChip.classList.add(`danger`);
+        } else if (item.status === `gap`) {
+          statusChip.classList.add(`danger`);
+        } else if (item.status === `warn`) {
+          statusChip.classList.add(`warning`);
+        } else if (item.status === `ok`) {
+          statusChip.classList.add(`success`);
+        }
+      }
+
+      const titleEl = document.getElementById(`inspector-title`);
+      if (titleEl) titleEl.textContent = item.title;
+
+      const descEl = document.getElementById(`inspector-desc`);
+      if (descEl) descEl.textContent = item.desc;
+
+      const kvList = document.getElementById(`inspector-kv`);
+      if (kvList) {
+        const fields = (useAlt && item.fixedFields) ? item.fixedFields : item.fields;
+        kvList.innerHTML = fields.map(function (f) {
+          return `<div class="kv-item"><dt class="kv-label">${f.k}</dt><dd class="kv-value">${f.v}</dd></div>`;
+        }).join(``);
+      }
+
+      const scenLabel = document.getElementById(`scenario-label`);
+      if (scenLabel) scenLabel.textContent = modeObj.scenarioLabel;
+
+      const scenBtns = document.getElementById(`scenario-buttons`);
+      if (scenBtns) {
+        scenBtns.innerHTML = modeObj.scenarios.map(function (sc) {
+          const isAct = sc.key === scenarioKey;
+          return `<button type="button" class="seg-btn ${isAct ? `active` : ``}" onclick="setScenario('${sc.key}')">${sc.label}</button>`;
+        }).join(``);
+      }
+
+      // Render Node Strip
+      const strip = document.getElementById(`node-strip`);
+      if (strip) {
+        strip.innerHTML = modeObj.items.map(function (nd, idx) {
+          const isAct = idx === appState.selectedNode;
+          let dotClass = `dot-blue`;
+          if (appState.mode3D === 0 && scenarioKey === `fixed`) {
+            dotClass = `dot-ok`;
+          } else if (appState.mode3D === 3 && scenarioKey === `bad`) {
+            dotClass = `dot-gap`;
+          } else if (nd.status === `gap`) {
+            dotClass = `dot-gap`;
+          } else if (nd.status === `warn`) {
+            dotClass = `dot-warn`;
+          } else if (nd.status === `ok`) {
+            dotClass = `dot-ok`;
+          }
+          return `
+            <button type="button" class="node-card-btn ${isAct ? `active` : ``}" onclick="selectNode(${idx})">
+              <span class="node-card-num"><span>${nd.num}</span><span class="status-dot ${dotClass}" aria-hidden="true"></span></span>
+              <span class="node-card-name">${nd.shortName}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    /* ===========================
+       6. QUIZ ENGINE (20 QUESTIONS)
+       =========================== */
+    function saveStudentInfo() {
+      const nameEl = document.getElementById(`student-name`);
+      const classEl = document.getElementById(`student-class`);
+      appState.studentName = nameEl ? nameEl.value : ``;
+      appState.studentClass = classEl ? classEl.value : ``;
+      persistState();
+    }
+
+    function setQuizMode(mode) {
+      appState.quizMode = mode;
+      const examBtn = document.getElementById(`mode-exam-btn`);
+      const pracBtn = document.getElementById(`mode-practice-btn`);
+      if (examBtn) examBtn.classList.toggle(`active`, mode === `exam`);
+      if (pracBtn) pracBtn.classList.toggle(`active`, mode === `practice`);
+      renderQuiz();
+      persistState();
+    }
+
+    function setQuizFilter(filter) {
+      appState.quizFilter = filter;
+      [`all`, `mcq`, `tf`, `unanswered`, `wrong`].forEach(function (key) {
+        const pill = document.getElementById(`filter-${key}`);
+        if (pill) pill.classList.toggle(`active`, key === filter);
+      });
+      renderQuiz();
+      persistState();
+    }
+
+    function selectAnswer(qId, val) {
+      if (appState.submitted) return;
+      appState.answers[qId] = val;
+      const msg = document.getElementById(`quiz-feedback-msg`);
+      if (msg) msg.textContent = ``;
+      renderQuiz();
+      persistState();
+    }
+
+    function isQuestionCorrect(q, userVal) {
+      if (userVal === undefined || userVal === null) return false;
+      return userVal === q.answer;
+    }
+
+    function scrollToQuestion(qId) {
+      if (appState.quizFilter !== `all`) {
+        setQuizFilter(`all`);
+      }
+      const card = document.getElementById(`q-card-${qId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function submitQuiz() {
+      const answeredCount = Object.keys(appState.answers).length;
+      const msg = document.getElementById(`quiz-feedback-msg`);
+      if (answeredCount === 0) {
+        if (msg) msg.textContent = `Bạn chưa chọn đáp án cho câu hỏi nào. Hãy chọn ít nhất 1 câu để chấm điểm.`;
+        return;
+      }
+      appState.submitted = true;
+      if (msg) {
+        msg.textContent = answeredCount < 20
+          ? `Đã chấm điểm bài làm (${answeredCount}/20 câu đã trả lời). Xem chi tiết đáp án và giải thích bên trên.`
+          : `Đã hoàn thành và chấm điểm toàn bộ 20/20 câu hỏi.`;
+      }
+      const wrongFilter = document.getElementById(`filter-wrong`);
+      if (wrongFilter) wrongFilter.style.display = `inline-flex`;
+
+      renderQuiz();
+      persistState();
+
+      const banner = document.getElementById(`result-banner`);
+      if (banner) {
+        banner.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xác nhận làm lại`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = btn.id === `btn-reset-top` ? `Làm lại bài thi` : `Làm lại từ đầu`;
+
+      appState.answers = {};
+      appState.submitted = false;
+      appState.quizFilter = `all`;
+      const wrongFilter = document.getElementById(`filter-wrong`);
+      if (wrongFilter) wrongFilter.style.display = `none`;
+      const msg = document.getElementById(`quiz-feedback-msg`);
+      if (msg) msg.textContent = `Đã đặt lại bài làm. Bạn có thể bắt đầu làm lại ngay.`;
+
+      setQuizFilter(`all`);
+      persistState();
+    }
+
+    function computeScores() {
+      let totalCorrect = 0;
+      let mcqCorrect = 0;
+      let tfCorrect = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        const ok = isQuestionCorrect(q, appState.answers[q.id]);
+        if (ok) {
+          totalCorrect++;
+          if (q.type === `mcq`) mcqCorrect++;
+          else tfCorrect++;
+        }
+      });
+      const scoreTen = (totalCorrect * 0.5).toFixed(1).replace(`.`, `,`);
+      return { totalCorrect, mcqCorrect, tfCorrect, scoreTen };
+    }
+
+    function exportQuizReport() {
+      const stats = computeScores();
+      const name = appState.studentName.trim() || `Chưa nhập họ tên`;
+      const cls = appState.studentClass.trim() || `Chưa nhập lớp`;
+      let lines = [
+        `BÁO CÁO KẾT QUẢ BÀI 1 — GIÁO DỤC AI LỚP 12`,
+        `Trường THPT Mộ Đức · Giáo viên: Nguyễn Thị Hồng Hoa`,
+        `Học sinh: ${name} · Lớp: ${cls}`,
+        `Điểm số: ${stats.scoreTen} / 10 (${stats.totalCorrect}/20 câu đúng)`,
+        `Phần I (15 câu A/B/C/D): ${stats.mcqCorrect}/15 | Phần II (5 câu Đúng/Sai): ${stats.tfCorrect}/5`,
+        `----------------------------------------------------`
+      ];
+      QUIZ_QUESTIONS.forEach(function (q) {
+        const u = appState.answers[q.id];
+        const ok = isQuestionCorrect(q, u);
+        let ansStr = q.type === `mcq` ? [`A`, `B`, `C`, `D`][q.answer] : (q.answer ? `Đúng` : `Sai`);
+        let userStr = `Chưa trả lời`;
+        if (u !== undefined) {
+          userStr = q.type === `mcq` ? [`A`, `B`, `C`, `D`][u] : (u ? `Đúng` : `Sai`);
+        }
+        lines.push(`Câu ${q.id} [${ok ? `ĐÚNG` : `SAI`}]: Bạn chọn "${userStr}" | Đáp án: "${ansStr}"`);
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket-qua-bai1-ai-lop12.txt`
+        });
+      }
+    }
+
+    function renderQuiz() {
+      const answeredCount = Object.keys(appState.answers).length;
+      const progressText = document.getElementById(`progress-text`);
+      if (progressText) progressText.textContent = `Đã trả lời ${answeredCount} / 20 câu`;
+
+      const progressFill = document.getElementById(`progress-fill`);
+      if (progressFill) progressFill.style.width = `${(answeredCount / 20) * 100}%`;
+
+      const stats = computeScores();
+      const livePill = document.getElementById(`score-pill-live`);
+      if (livePill) {
+        livePill.textContent = appState.submitted
+          ? `Kết quả: ${stats.scoreTen} / 10 điểm`
+          : `Mỗi câu 0,5 điểm · Tổng 10,0 điểm`;
+      }
+
+      // Update Result Banner
+      const banner = document.getElementById(`result-banner`);
+      if (banner) {
+        banner.classList.toggle(`visible`, appState.submitted);
+        if (appState.submitted) {
+          const hero = document.getElementById(`result-score-hero`);
+          if (hero) hero.textContent = `${stats.scoreTen} / 10`;
+
+          const sc = document.getElementById(`stat-correct`);
+          if (sc) sc.textContent = `${stats.totalCorrect}/20`;
+          const sm = document.getElementById(`stat-mcq`);
+          if (sm) sm.textContent = `${stats.mcqCorrect}/15`;
+          const st = document.getElementById(`stat-tf`);
+          if (st) st.textContent = `${stats.tfCorrect}/5`;
+
+          const tierChip = document.getElementById(`result-tier-chip`);
+          const sumLine = document.getElementById(`result-summary-line`);
+          let tier = `Cần ôn tập lại`;
+          let chipCls = `chip warning`;
+          if (stats.totalCorrect >= 18) {
+            tier = `Mức Tốt · Xuất sắc`;
+            chipCls = `chip success`;
+          } else if (stats.totalCorrect >= 14) {
+            tier = `Mức Khá · Nắm vững trọng tâm`;
+            chipCls = `chip`;
+          } else if (stats.totalCorrect >= 10) {
+            tier = `Mức Đạt · Hoàn thành cơ bản`;
+            chipCls = `chip`;
+          }
+          if (tierChip) {
+            tierChip.className = chipCls;
+            tierChip.textContent = tier;
+          }
+          const stu = appState.studentName.trim() ? `Học sinh ${appState.studentName.trim()}` : `Học sinh`;
+          const cls = appState.studentClass.trim() ? ` (${appState.studentClass.trim()})` : ``;
+          if (sumLine) {
+            sumLine.textContent = `${stu}${cls} trả lời đúng ${stats.totalCorrect}/20 câu hỏi. Xem lại đáp án và giải thích chi tiết ở từng câu bên dưới.`;
+          }
+        }
+      }
+
+      // Render 20-number Navigator
+      const navGrid = document.getElementById(`q-nav-grid`);
+      if (navGrid) {
+        navGrid.innerHTML = QUIZ_QUESTIONS.map(function (q) {
+          const u = appState.answers[q.id];
+          const hasAns = u !== undefined;
+          const showGrade = appState.submitted || (appState.quizMode === `practice` && hasAns);
+          let cls = `q-nav-btn`;
+          if (showGrade) {
+            cls += isQuestionCorrect(q, u) ? ` correct` : ` incorrect`;
+          } else if (hasAns) {
+            cls += ` answered`;
+          }
+          const numStr = q.id < 10 ? `0${q.id}` : `${q.id}`;
+          return `<button type="button" class="${cls}" onclick="scrollToQuestion(${q.id})" aria-label="Đi tới câu ${q.id}">${numStr}</button>`;
+        }).join(``);
+      }
+
+      // Filter Questions
+      const filtered = QUIZ_QUESTIONS.filter(function (q) {
+        const u = appState.answers[q.id];
+        if (appState.quizFilter === `mcq`) return q.type === `mcq`;
+        if (appState.quizFilter === `tf`) return q.type === `tf`;
+        if (appState.quizFilter === `unanswered`) return u === undefined;
+        if (appState.quizFilter === `wrong`) return appState.submitted && !isQuestionCorrect(q, u);
+        return true;
+      });
+
+      const quizList = document.getElementById(`quiz-list`);
+      if (quizList) {
+        if (filtered.length === 0) {
+          quizList.innerHTML = `<div class="tile" style="text-align: center;"><p style="margin: 0; color: var(--on-surface-variant);">Không có câu hỏi nào thuộc bộ lọc hiện tại. Hãy chọn "Tất cả (20)" để xem lại toàn bộ đề.</p></div>`;
+        } else {
+          quizList.innerHTML = filtered.map(function (q) {
+            const u = appState.answers[q.id];
+            const hasAns = u !== undefined;
+            const showFeedback = appState.submitted || (appState.quizMode === `practice` && hasAns);
+            const isOk = isQuestionCorrect(q, u);
+            const partLabel = q.type === `mcq` ? `Phần I · 4 lựa chọn` : `Phần II · Đúng / Sai`;
+
+            let optionsHtml = ``;
+            if (q.type === `mcq`) {
+              const keys = [`A`, `B`, `C`, `D`];
+              optionsHtml = `<div class="options-grid">` + q.options.map(function (optText, idx) {
+                const selected = u === idx;
+                let cls = `opt-btn`;
+                if (showFeedback) {
+                  if (idx === q.answer) cls += ` is-correct`;
+                  else if (selected && !isOk) cls += ` is-wrong`;
+                } else if (selected) {
+                  cls += ` selected`;
+                }
+                return `
+                  <button type="button" class="${cls}" ${appState.submitted ? `disabled` : ``} onclick="selectAnswer(${q.id}, ${idx})">
+                    <span class="opt-key">${keys[idx]}</span>
+                    <span>${optText}</span>
+                  </button>
+                `;
+              }).join(``) + `</div>`;
+            } else {
+              const tfOpts = [
+                { val: true, key: `Đ`, label: `Đúng` },
+                { val: false, key: `S`, label: `Sai` }
+              ];
+              optionsHtml = `<div class="options-grid tf-grid">` + tfOpts.map(function (opt) {
+                const selected = u === opt.val;
+                let cls = `opt-btn`;
+                if (showFeedback) {
+                  if (opt.val === q.answer) cls += ` is-correct`;
+                  else if (selected && !isOk) cls += ` is-wrong`;
+                } else if (selected) {
+                  cls += ` selected`;
+                }
+                return `
+                  <button type="button" class="${cls}" ${appState.submitted ? `disabled` : ``} onclick="selectAnswer(${q.id}, ${opt.val})">
+                    <span class="opt-key">${opt.key}</span>
+                    <span>${opt.label}</span>
+                  </button>
+                `;
+              }).join(``) + `</div>`;
+            }
+
+            let correctDisplay = q.type === `mcq` ? [`A`, `B`, `C`, `D`][q.answer] : (q.answer ? `Đúng` : `Sai`);
+            let explainCls = `explanation-box`;
+            if (showFeedback) {
+              explainCls += ` visible ` + (isOk ? `correct-box` : `wrong-box`);
+            }
+
+            return `
+              <div class="card-wrapper">
+                <article class="q-card card-inner" id="q-card-${q.id}">
+                  <div class="q-card-top">
+                    <span class="q-num">Câu ${q.id} / 20</span>
+                    <span class="chip">${partLabel} · ${q.topic}</span>
+                  </div>
+                  <p class="q-stem">${q.stem}</p>
+                  ${optionsHtml}
+                  <div class="${explainCls}">
+                    <strong>${isOk ? `Chính xác.` : `Chưa chính xác. Đáp án đúng: ${correctDisplay}.`}</strong>
+                    <div style="margin-top: var(--space-xs);">${q.explanation}</div>
+                  </div>
+                </article>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+
+      const submitBtn = document.getElementById(`btn-submit-quiz`);
+      if (submitBtn) {
+        submitBtn.disabled = appState.submitted;
+        submitBtn.textContent = appState.submitted ? `Đã chấm điểm (${stats.scoreTen}/10)` : `Nộp bài và chấm điểm`;
+      }
+    }
+
+    /* ===========================
+       7. INITIALIZATION
+       =========================== */
+    async function initApp() {
+      await loadPersistedState();
+
+      const nameEl = document.getElementById(`student-name`);
+      if (nameEl) nameEl.value = appState.studentName || ``;
+      const classEl = document.getElementById(`student-class`);
+      if (classEl) classEl.value = appState.studentClass || ``;
+
+      const examBtn = document.getElementById(`mode-exam-btn`);
+      const pracBtn = document.getElementById(`mode-practice-btn`);
+      if (examBtn) examBtn.classList.toggle(`active`, appState.quizMode === `exam`);
+      if (pracBtn) pracBtn.classList.toggle(`active`, appState.quizMode === `practice`);
+
+      if (appState.submitted) {
+        const wrongFilter = document.getElementById(`filter-wrong`);
+        if (wrongFilter) wrongFilter.style.display = `inline-flex`;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`tab-mode-${i}`);
+        if (btn) {
+          const isAct = i === appState.mode3D;
+          btn.classList.toggle(`active`, isAct);
+          btn.setAttribute(`aria-selected`, isAct ? `true` : `false`);
+        }
+      }
+
+      render3DInspector();
+      initThreeScene();
+      renderQuiz();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
